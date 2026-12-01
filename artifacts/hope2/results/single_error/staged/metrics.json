@@ -1,0 +1,189 @@
+{
+  "verification": {
+    "metric": "exact_line_by_gold_supported_type_v1",
+    "n": 200,
+    "exact": 189,
+    "exact_accuracy": 0.945,
+    "structured_macro_f1": 0.9467413457104179,
+    "supported_types": 4,
+    "false_valid": 0,
+    "malformed": 0,
+    "per_type": {
+      "valid": {
+        "gold": 0,
+        "predicted": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null
+      },
+      "obstacle_collision": {
+        "gold": 50,
+        "predicted": 55,
+        "tp": 44,
+        "fp": 11,
+        "fn": 6,
+        "f1": 0.8380952380952381
+      },
+      "out_of_bounds": {
+        "gold": 50,
+        "predicted": 49,
+        "tp": 49,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.98989898989899
+      },
+      "invalid_action_token": {
+        "gold": 50,
+        "predicted": 47,
+        "tp": 47,
+        "fp": 0,
+        "fn": 3,
+        "f1": 0.9690721649484536
+      },
+      "goal_not_reached": {
+        "gold": 50,
+        "predicted": 49,
+        "tp": 49,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.98989898989899
+      }
+    }
+  },
+  "invalid_count": 200,
+  "step_correct": 189,
+  "reason_correct": 195,
+  "joint": 189,
+  "candidate_repair": {
+    "n": 200,
+    "counts": {
+      "success": 194,
+      "feasible": 194,
+      "optimal": 94,
+      "delivered": 195
+    },
+    "success": 0.97,
+    "feasible": 0.97,
+    "optimal": 0.47,
+    "delivered": 0.975
+  },
+  "by_reason": {
+    "goal_not_reached": {
+      "n": 50,
+      "prediction_counts": {
+        "goal_not_reached": 49,
+        "obstacle_collision": 1
+      },
+      "exact": 49,
+      "step_correct": 49,
+      "reason_correct": 49,
+      "joint": 49,
+      "repair": {
+        "n": 50,
+        "counts": {
+          "success": 49,
+          "feasible": 49,
+          "optimal": 25,
+          "delivered": 49
+        },
+        "success": 0.98,
+        "feasible": 0.98,
+        "optimal": 0.5,
+        "delivered": 0.98
+      }
+    },
+    "invalid_action_token": {
+      "n": 50,
+      "prediction_counts": {
+        "invalid_action_token": 47,
+        "obstacle_collision": 3
+      },
+      "exact": 47,
+      "step_correct": 47,
+      "reason_correct": 47,
+      "joint": 47,
+      "repair": {
+        "n": 50,
+        "counts": {
+          "success": 48,
+          "feasible": 48,
+          "optimal": 30,
+          "delivered": 48
+        },
+        "success": 0.96,
+        "feasible": 0.96,
+        "optimal": 0.6,
+        "delivered": 0.96
+      }
+    },
+    "obstacle_collision": {
+      "n": 50,
+      "prediction_counts": {
+        "obstacle_collision": 50
+      },
+      "exact": 44,
+      "step_correct": 44,
+      "reason_correct": 50,
+      "joint": 44,
+      "repair": {
+        "n": 50,
+        "counts": {
+          "success": 47,
+          "feasible": 47,
+          "optimal": 16,
+          "delivered": 48
+        },
+        "success": 0.94,
+        "feasible": 0.94,
+        "optimal": 0.32,
+        "delivered": 0.96
+      }
+    },
+    "out_of_bounds": {
+      "n": 50,
+      "prediction_counts": {
+        "out_of_bounds": 49,
+        "obstacle_collision": 1
+      },
+      "exact": 49,
+      "step_correct": 49,
+      "reason_correct": 49,
+      "joint": 49,
+      "repair": {
+        "n": 50,
+        "counts": {
+          "success": 50,
+          "feasible": 50,
+          "optimal": 23,
+          "delivered": 50
+        },
+        "success": 1.0,
+        "feasible": 1.0,
+        "optimal": 0.46,
+        "delivered": 1.0
+      }
+    }
+  },
+  "repair_stops": {
+    "returned_plan": 169,
+    "attempt_limit": 3,
+    "returned_prefix": 26,
+    "directions_exhausted": 2
+  },
+  "environment": {
+    "n": 200,
+    "counts": {
+      "success": 194,
+      "feasible": 194,
+      "optimal": 170,
+      "delivered": 195
+    }
+  },
+  "environment_stops": {
+    "unchanged": 140,
+    "returned_plan": 55,
+    "directions_exhausted": 2,
+    "attempt_limit": 3
+  }
+}

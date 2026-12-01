@@ -1,0 +1,2931 @@
+{
+  "two_stage_raw -> online_raw": {
+    "environment": {
+      "by_failed_trace": {
+        "loss/V_valid_at_non_goal": 23
+      },
+      "cases": {
+        "single_error/random-defd7c4cdad5feee3bc28dcd": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down right",
+          "successful_path": "down right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-9ccd8fb827bd64eadbabf511": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,1)",
+          "last_predicted_cell": "(3,0)",
+          "failed_path": "up up",
+          "successful_path": "up up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-2455059784aa43c588db21ef": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "up right right right",
+          "successful_path": "up right right right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-0923e3368f2321e2d3ac3f27": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down down right",
+          "successful_path": "down down right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-d69e92b5cf224c0fd04c0cf9": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(2,2)",
+          "last_predicted_cell": "(2,1)",
+          "failed_path": "up right",
+          "successful_path": "up right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-96b7789d272da9f765eb85a8": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(2,4)",
+          "last_predicted_cell": "(2,3)",
+          "failed_path": "right up up",
+          "successful_path": "right up up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-bcc47081e948ba3a4ae7317c": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,4)",
+          "last_predicted_cell": "(4,3)",
+          "failed_path": "down down down",
+          "successful_path": "down down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-37a8efeb5b0adc22e5ead0a9": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,4)",
+          "last_predicted_cell": "(4,3)",
+          "failed_path": "down down",
+          "successful_path": "down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-b1c94fc3af240be3e0aad39d": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "up",
+          "successful_path": "up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-1176c68e75fe2cc5d76a1774": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "right",
+          "successful_path": "right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-193a4da76b7cf69fece895e1": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down down",
+          "successful_path": "down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-9e94f0ff71e0922e58591b23": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "down down",
+          "successful_path": "down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-0e4d0a45bc836c9337d0b94e": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,1)",
+          "last_predicted_cell": "(5,0)",
+          "failed_path": "down down down down",
+          "successful_path": "down down down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-84077d1d9790171b03b39fc9": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,1)",
+          "last_predicted_cell": "(5,0)",
+          "failed_path": "down down",
+          "successful_path": "down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-1e64b54b06eaf910976bb977": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(1,5)",
+          "last_predicted_cell": "(1,4)",
+          "failed_path": "right",
+          "successful_path": "right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-123fb6ac7cb3f3ab8c349489": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down right right right",
+          "successful_path": "down right right right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-81272416d803d4386fbb0c01": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,4)",
+          "last_predicted_cell": "(4,3)",
+          "failed_path": "up right",
+          "successful_path": "up right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-8b9a8f3d7473f547dd53c155": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "up right right right",
+          "successful_path": "up right right right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-fffc35dcfec59cee60d86127": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "right up up",
+          "successful_path": "right up up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-91466041a1784135d513a590": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(0,4)",
+          "last_predicted_cell": "(0,3)",
+          "failed_path": "up up",
+          "successful_path": "up up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-95bc8cb18ed0b04683fd3edb": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(2,2)",
+          "last_predicted_cell": "(2,1)",
+          "failed_path": "right up",
+          "successful_path": "right up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-64a8c97ce44f045c3cda1e3d": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down right",
+          "successful_path": "down right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-82c34dc27371338457ed98f0": {
+          "change": "loss",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(1,3)",
+          "last_predicted_cell": "(1,2)",
+          "failed_path": "up",
+          "successful_path": "up right",
+          "successful_blocked_premature_valid": 0
+        }
+      }
+    },
+    "repair": {
+      "by_failed_trace": {},
+      "cases": {}
+    }
+  },
+  "online_raw -> forward_raw": {
+    "environment": {
+      "by_failed_trace": {
+        "gain/attempt_limit_with_repeated_cell": 36
+      },
+      "cases": {
+        "single_error/random-aee2232f715beda0c4bcacb3": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,4)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "up up right right right down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-bcf55448cd524675525935f3": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,5)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "up up right down down right right up right right down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-64cf441ce59a45369fdf12f3": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(1,3)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down left left up up",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-8ed8c3a4cf4ad684b2565dab": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,5)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up right down down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-17d2ad10e04d0cbf3919a673": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,4)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up right down down down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-4a12af15286d5d757c045eaf": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(1,1)",
+          "last_predicted_cell": null,
+          "failed_path": "up left up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up left up left left down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-054ba97368436b502e421eff": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,1)",
+          "last_predicted_cell": null,
+          "failed_path": "down down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "down down down left left up",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-4f29a7a6a1da356c086b0f67": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,1)",
+          "last_predicted_cell": null,
+          "failed_path": "left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right",
+          "successful_path": "left up right right down down down left down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-5162ac5d488fe5b95b987a98": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,5)",
+          "last_predicted_cell": null,
+          "failed_path": "up right down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up right down down down right right right right up up",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-44b278b0a9bc96de914fe8f4": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(0,5)",
+          "last_predicted_cell": null,
+          "failed_path": "right down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "right down right right right up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-f51e8e7e74bbbd583b60baa3": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(0,5)",
+          "last_predicted_cell": null,
+          "failed_path": "up right right down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up right right down right right up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-e4a24c2d1cae12b6d2817091": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,1)",
+          "last_predicted_cell": null,
+          "failed_path": "down right right down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down right right down right down down down left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-872aa61f8b634a1e9ac06053": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up right down down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-65f46ee1c8548308da8c4192": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(0,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "up right right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-67b6c00ecd3d0ef9932147bb": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,2)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up right down down right down down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-1b140cb26ec5cd17861b4c49": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,1)",
+          "last_predicted_cell": null,
+          "failed_path": "down left up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "down left up left left down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-545b4dd8a5ed57b8bd96c02b": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,4)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down right down down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-45a9ef7133aa636c8d9274de": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,2)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down down left left left up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-a09dfd6be4e2fecede67a32b": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(0,3)",
+          "last_predicted_cell": null,
+          "failed_path": "right right right right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left",
+          "successful_path": "right right right right up up up left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-415e81bc6f03fe4a0830aaa5": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(1,5)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "down down left left up up up up right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-5877a6378f29d2a8b2eecb06": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,2)",
+          "last_predicted_cell": null,
+          "failed_path": "down down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down down right down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-f7e4dea437e440cb62c3bc04": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,3)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "down right down right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-861b0d1549627663a904e72a": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(0,5)",
+          "last_predicted_cell": null,
+          "failed_path": "up up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up up right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-bfba68bebb122a607c414333": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(1,5)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down right right up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-96aa1e29f0440f078187c774": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up right right down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-132e4fa03a3c3950cad7ec5d": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,5)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "up left down down right right right up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-2c2b4db60f8641df47ccb59b": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,1)",
+          "last_predicted_cell": null,
+          "failed_path": "up right right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right",
+          "successful_path": "up right right down right up up up left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-8c96fae191542e415582d39c": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,3)",
+          "last_predicted_cell": null,
+          "failed_path": "down down right up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down down right up right right down down down down",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-b1407212b3363790d526eb5d": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(1,0)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down left left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-e21beeee8d49c1f4f5e39548": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,2)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down down right right up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-e8fb39610e43713650210200": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,2)",
+          "last_predicted_cell": null,
+          "failed_path": "down down down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down down down down right up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-f37668fe9920228dfe3a6bdd": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,2)",
+          "last_predicted_cell": null,
+          "failed_path": "up up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up up right right down",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-b348629e4ffb519c4fc58e4b": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,5)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down right down right right up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-a766d8256082d33e81fda521": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,0)",
+          "last_predicted_cell": null,
+          "failed_path": "down left left up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "down left left up up left left down down",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-2cb4e52c0c98acb9eb0d05c6": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,5)",
+          "last_predicted_cell": null,
+          "failed_path": "up up up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "up up up right down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-355476f132eab7aea518c88e": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,3)",
+          "last_predicted_cell": null,
+          "failed_path": "down right right right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right",
+          "successful_path": "down right right right right up up up left",
+          "successful_blocked_premature_valid": 0
+        }
+      }
+    },
+    "repair": {
+      "by_failed_trace": {
+        "gain/attempt_limit_with_repeated_cell": 18
+      },
+      "cases": {
+        "single_error/random-86474e47d5ecf0d78772ac5f": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,3)",
+          "last_predicted_cell": null,
+          "failed_path": "left up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "left up down right up up right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-df357447902fe1affdfeca40": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,2)",
+          "last_predicted_cell": null,
+          "failed_path": "right down right right up right down down left left down left left right right up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "right down right right up right down down left left down left left right right up up right down right down down down left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-872aa61f8b634a1e9ac06053": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "up down right down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-bcc47081e948ba3a4ae7317c": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,4)",
+          "last_predicted_cell": null,
+          "failed_path": "right right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left",
+          "successful_path": "right right down down left down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-279cc3a5fa73191a71b19a14": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up left left down right down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up left left down right down up right down down down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-4a12af15286d5d757c045eaf": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(1,1)",
+          "last_predicted_cell": null,
+          "failed_path": "down down up up up left up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down down up up up left up left left down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-4f29a7a6a1da356c086b0f67": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,1)",
+          "last_predicted_cell": null,
+          "failed_path": "left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right",
+          "successful_path": "left right right down down left down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-bcf55448cd524675525935f3": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,5)",
+          "last_predicted_cell": null,
+          "failed_path": "up up right down down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "up up right down down right right up right right down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-e4a24c2d1cae12b6d2817091": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,1)",
+          "last_predicted_cell": null,
+          "failed_path": "down right right down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down right right down right down down down left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-de611b266870eae35fac97f7": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,5)",
+          "last_predicted_cell": null,
+          "failed_path": "left up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "left up right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-b1407212b3363790d526eb5d": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(1,0)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down left left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-bfba68bebb122a607c414333": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(1,5)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down right right up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-e8fb39610e43713650210200": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,2)",
+          "last_predicted_cell": null,
+          "failed_path": "down down down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down down down down right up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-a766d8256082d33e81fda521": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,0)",
+          "last_predicted_cell": null,
+          "failed_path": "right down left left left up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "right down left left left up up left left down down",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-d2c31bb55c7c57c47ce89edf": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,0)",
+          "last_predicted_cell": null,
+          "failed_path": "up left up up left left down left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right",
+          "successful_path": "up left up up left left down left up up right right right down down down down left left down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-c59f59b918cd9f2e42081b32": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,3)",
+          "last_predicted_cell": null,
+          "failed_path": "left up up up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "left up up up down right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-a09dfd6be4e2fecede67a32b": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(0,3)",
+          "last_predicted_cell": null,
+          "failed_path": "right right right right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left",
+          "successful_path": "right right right right up up up left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-f7e4dea437e440cb62c3bc04": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,3)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "down right down right right",
+          "successful_blocked_premature_valid": 0
+        }
+      }
+    }
+  },
+  "forward_raw -> backtrack_raw": {
+    "environment": {
+      "by_failed_trace": {
+        "gain/directions_exhausted": 12
+      },
+      "cases": {
+        "single_error/random-abe83d6d921e0af2566b4480": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(4,4)",
+          "last_predicted_cell": null,
+          "failed_path": "right down down left up",
+          "successful_path": "right right right down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-83f0d41a84bd820d8b80c709": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(0,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up up",
+          "successful_path": "up right down down left left up left up left up up right up right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-a3683f7a3737c569543ed97c": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(3,0)",
+          "last_predicted_cell": null,
+          "failed_path": "left left left",
+          "successful_path": "left up up left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-4b9ed57303e3d200d3f37547": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(4,5)",
+          "last_predicted_cell": null,
+          "failed_path": "down down down left",
+          "successful_path": "down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-4634b1831054ffc18635f0fe": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(2,2)",
+          "last_predicted_cell": null,
+          "failed_path": "right up left",
+          "successful_path": "right right right up up up left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-672814ff17fdb4f9aaf88130": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(4,0)",
+          "last_predicted_cell": null,
+          "failed_path": "left",
+          "successful_path": "right down down down down left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-23160965c469e430d3ee3ff0": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(2,5)",
+          "last_predicted_cell": null,
+          "failed_path": "right right",
+          "successful_path": "right up up right up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-03a5bcdb9f31e9a62af153d7": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(4,3)",
+          "last_predicted_cell": null,
+          "failed_path": "right down",
+          "successful_path": "right right right down down down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-b29c726aca9f0c29cea83197": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(3,1)",
+          "last_predicted_cell": null,
+          "failed_path": "up up up up left down down left up left up left",
+          "successful_path": "up up up up left down down left down left left up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-e18d61f67ff136f4dada7710": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(1,1)",
+          "last_predicted_cell": null,
+          "failed_path": "up left left left left left",
+          "successful_path": "up left left left up up left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-ba3639091b6742edc9e5ba3c": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(3,3)",
+          "last_predicted_cell": null,
+          "failed_path": "right down left",
+          "successful_path": "right right up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-45d5b75c7decac79ab840a2c": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(2,0)",
+          "last_predicted_cell": null,
+          "failed_path": "left left left",
+          "successful_path": "down down left left left",
+          "successful_blocked_premature_valid": 0
+        }
+      }
+    },
+    "repair": {
+      "by_failed_trace": {
+        "gain/directions_exhausted": 11
+      },
+      "cases": {
+        "single_error/random-65f46ee1c8548308da8c4192": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(0,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up down",
+          "successful_path": "up right right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-672814ff17fdb4f9aaf88130": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(4,0)",
+          "last_predicted_cell": null,
+          "failed_path": "left",
+          "successful_path": "right down down down down left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-5b1a6271b0290b201cf51846": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(5,3)",
+          "last_predicted_cell": null,
+          "failed_path": "left down left left down left down left up",
+          "successful_path": "left down left left down left up up up right right right down down down down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-83f0d41a84bd820d8b80c709": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(0,3)",
+          "last_predicted_cell": null,
+          "failed_path": "left left down right right right up left up up",
+          "successful_path": "left left down right right right up left up right right up up left up left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-03a5bcdb9f31e9a62af153d7": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(4,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up right down down",
+          "successful_path": "up right down right right down down down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-b29c726aca9f0c29cea83197": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(3,1)",
+          "last_predicted_cell": null,
+          "failed_path": "up up up up left down down left up left up left",
+          "successful_path": "up up up up left down down left down left left up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-45d5b75c7decac79ab840a2c": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(2,0)",
+          "last_predicted_cell": null,
+          "failed_path": "left left left",
+          "successful_path": "left left right right down down left left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-96aa1e29f0440f078187c774": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(2,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up down",
+          "successful_path": "up right right down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-355476f132eab7aea518c88e": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(2,3)",
+          "last_predicted_cell": null,
+          "failed_path": "down right right right left left left",
+          "successful_path": "down right right right right up up up left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-ba3639091b6742edc9e5ba3c": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(3,3)",
+          "last_predicted_cell": null,
+          "failed_path": "down up right down",
+          "successful_path": "down up right right up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-e18d61f67ff136f4dada7710": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(1,1)",
+          "last_predicted_cell": null,
+          "failed_path": "down left left left left left",
+          "successful_path": "down left left left left right up up up up left",
+          "successful_blocked_premature_valid": 0
+        }
+      }
+    }
+  },
+  "backtrack_raw -> backtrack_gate": {
+    "environment": {
+      "by_failed_trace": {
+        "gain/V_valid_at_non_goal": 33
+      },
+      "cases": {
+        "single_error/random-defd7c4cdad5feee3bc28dcd": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down right",
+          "successful_path": "down right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-999a21a28eb79e42925e6634": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "left down down",
+          "successful_path": "left down down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-375f8f5784e5781b3039adf3": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,1)",
+          "last_predicted_cell": "(4,0)",
+          "failed_path": "left down down down",
+          "successful_path": "left down down down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-9ccd8fb827bd64eadbabf511": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,1)",
+          "last_predicted_cell": "(3,0)",
+          "failed_path": "up up",
+          "successful_path": "up up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-2455059784aa43c588db21ef": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "up right right right",
+          "successful_path": "up right right right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-0923e3368f2321e2d3ac3f27": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down down right",
+          "successful_path": "down down right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-d69e92b5cf224c0fd04c0cf9": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(2,2)",
+          "last_predicted_cell": "(2,1)",
+          "failed_path": "up right",
+          "successful_path": "up right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-96b7789d272da9f765eb85a8": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(2,4)",
+          "last_predicted_cell": "(2,3)",
+          "failed_path": "right up up",
+          "successful_path": "right up up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-bcc47081e948ba3a4ae7317c": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,4)",
+          "last_predicted_cell": "(4,3)",
+          "failed_path": "down down down",
+          "successful_path": "down down down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-37a8efeb5b0adc22e5ead0a9": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,4)",
+          "last_predicted_cell": "(4,3)",
+          "failed_path": "down down",
+          "successful_path": "down down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-805be0786853ba03438e5e30": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(2,4)",
+          "last_predicted_cell": "(2,3)",
+          "failed_path": "right right down right",
+          "successful_path": "right right down right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-b1c94fc3af240be3e0aad39d": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "up",
+          "successful_path": "up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-1176c68e75fe2cc5d76a1774": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "right",
+          "successful_path": "right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-193a4da76b7cf69fece895e1": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down down",
+          "successful_path": "down down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-9e94f0ff71e0922e58591b23": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "down down",
+          "successful_path": "down down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-158899d810e25ca81b2ee407": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(1,4)",
+          "last_predicted_cell": "(1,3)",
+          "failed_path": "right down left left up up up up",
+          "successful_path": "right down left left up up up up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-0e4d0a45bc836c9337d0b94e": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,1)",
+          "last_predicted_cell": "(5,0)",
+          "failed_path": "down down down down",
+          "successful_path": "down down down down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-fc16b25777c3d787583caa02": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "down right down right right",
+          "successful_path": "down right down right right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-84077d1d9790171b03b39fc9": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,1)",
+          "last_predicted_cell": "(5,0)",
+          "failed_path": "down down",
+          "successful_path": "down down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-7bdb345577a087260e3a69f5": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(1,4)",
+          "last_predicted_cell": "(1,3)",
+          "failed_path": "right down",
+          "successful_path": "right down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-015e2159cabd3d46cc77f60c": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(1,5)",
+          "last_predicted_cell": "(1,4)",
+          "failed_path": "right right right down",
+          "successful_path": "right right right down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-1e64b54b06eaf910976bb977": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(1,5)",
+          "last_predicted_cell": "(1,4)",
+          "failed_path": "right",
+          "successful_path": "right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-73a0114d860d8095d172fd33": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,1)",
+          "last_predicted_cell": "(5,0)",
+          "failed_path": "down down left left left down down",
+          "successful_path": "down down left left left down down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-123fb6ac7cb3f3ab8c349489": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down right right right",
+          "successful_path": "down right right right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-81272416d803d4386fbb0c01": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,4)",
+          "last_predicted_cell": "(4,3)",
+          "failed_path": "up right",
+          "successful_path": "up right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-8b9a8f3d7473f547dd53c155": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "up right right right",
+          "successful_path": "up right right right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-fffc35dcfec59cee60d86127": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "right up up",
+          "successful_path": "right up up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-91466041a1784135d513a590": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(0,4)",
+          "last_predicted_cell": "(0,3)",
+          "failed_path": "up up",
+          "successful_path": "up up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-95bc8cb18ed0b04683fd3edb": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(2,2)",
+          "last_predicted_cell": "(2,1)",
+          "failed_path": "right up",
+          "successful_path": "right up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-64a8c97ce44f045c3cda1e3d": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down right",
+          "successful_path": "down right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-861ce4f513dd5cf422a25a6b": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,4)",
+          "last_predicted_cell": "(4,3)",
+          "failed_path": "left left down down down down",
+          "successful_path": "left left down down down down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-82c34dc27371338457ed98f0": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(1,3)",
+          "last_predicted_cell": "(1,2)",
+          "failed_path": "up",
+          "successful_path": "up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-dc48cc7dc2959b9aaf38d18a": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,4)",
+          "last_predicted_cell": "(4,3)",
+          "failed_path": "down left up up right right down right down",
+          "successful_path": "down left up up right right down right down right",
+          "successful_blocked_premature_valid": 1
+        }
+      }
+    },
+    "repair": {
+      "by_failed_trace": {
+        "gain/V_valid_at_non_goal": 31
+      },
+      "cases": {
+        "single_error/random-d5da023a20b211454c058908": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,1)",
+          "last_predicted_cell": "(4,0)",
+          "failed_path": "left down",
+          "successful_path": "left down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-0e4d0a45bc836c9337d0b94e": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,1)",
+          "last_predicted_cell": "(5,0)",
+          "failed_path": "right down left down down down",
+          "successful_path": "right down left down down down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-1176c68e75fe2cc5d76a1774": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "down right up",
+          "successful_path": "down right up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-f5c7e6ac2c8b274521a9fb26": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(0,4)",
+          "last_predicted_cell": "(0,3)",
+          "failed_path": "left up",
+          "successful_path": "left up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-b1c94fc3af240be3e0aad39d": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "up",
+          "successful_path": "up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-96b7789d272da9f765eb85a8": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(2,4)",
+          "last_predicted_cell": "(2,3)",
+          "failed_path": "left left right right right up up",
+          "successful_path": "left left right right right up up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-520e9df7818eb3de1e0c8602": {
+          "change": "gain",
+          "failed_stop": "returned_prefix",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(0,4)",
+          "last_predicted_cell": "(0,3)",
+          "failed_path": "left up",
+          "successful_path": "left up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-d69e92b5cf224c0fd04c0cf9": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(2,2)",
+          "last_predicted_cell": "(2,1)",
+          "failed_path": "up right",
+          "successful_path": "up right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-375f8f5784e5781b3039adf3": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,1)",
+          "last_predicted_cell": "(4,0)",
+          "failed_path": "left down down down",
+          "successful_path": "left down down down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-2455059784aa43c588db21ef": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "down right right up up left up up right right down down",
+          "successful_path": "down right right up up left up up right right down down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-0923e3368f2321e2d3ac3f27": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down down right",
+          "successful_path": "down down right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-158899d810e25ca81b2ee407": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(1,4)",
+          "last_predicted_cell": "(1,3)",
+          "failed_path": "down left up up up up",
+          "successful_path": "down left up up up up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-defd7c4cdad5feee3bc28dcd": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down right",
+          "successful_path": "down right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-c50417a93fad1802366be7c3": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,2)",
+          "last_predicted_cell": "(4,1)",
+          "failed_path": "left up left down down down right down",
+          "successful_path": "left up left down down down down right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-7bdb345577a087260e3a69f5": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(1,4)",
+          "last_predicted_cell": "(1,3)",
+          "failed_path": "right down",
+          "successful_path": "right down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-81272416d803d4386fbb0c01": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,4)",
+          "last_predicted_cell": "(4,3)",
+          "failed_path": "up right",
+          "successful_path": "up right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-fc16b25777c3d787583caa02": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "down right down up right down right",
+          "successful_path": "down right down up right down right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-dc48cc7dc2959b9aaf38d18a": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,4)",
+          "last_predicted_cell": "(4,3)",
+          "failed_path": "down left up up right right down right down",
+          "successful_path": "down left up up right right down right down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-84077d1d9790171b03b39fc9": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,1)",
+          "last_predicted_cell": "(5,0)",
+          "failed_path": "down down",
+          "successful_path": "down down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-123fb6ac7cb3f3ab8c349489": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down right right right",
+          "successful_path": "down right right right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-fffc35dcfec59cee60d86127": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "right up up",
+          "successful_path": "right up up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-1e64b54b06eaf910976bb977": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(1,5)",
+          "last_predicted_cell": "(1,4)",
+          "failed_path": "up down right",
+          "successful_path": "up down right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-fafbfb3f91794f63f56b9881": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,1)",
+          "last_predicted_cell": "(4,0)",
+          "failed_path": "left down",
+          "successful_path": "left down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-861ce4f513dd5cf422a25a6b": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,4)",
+          "last_predicted_cell": "(4,3)",
+          "failed_path": "down down left left down down",
+          "successful_path": "down down left left down down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-5d46e501602c227c1a2f5306": {
+          "change": "gain",
+          "failed_stop": "returned_prefix",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(2,1)",
+          "last_predicted_cell": "(2,0)",
+          "failed_path": "left down",
+          "successful_path": "left down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-015e2159cabd3d46cc77f60c": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(1,5)",
+          "last_predicted_cell": "(1,4)",
+          "failed_path": "right right right down",
+          "successful_path": "right right right down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-95bc8cb18ed0b04683fd3edb": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(2,2)",
+          "last_predicted_cell": "(2,1)",
+          "failed_path": "right up",
+          "successful_path": "right up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-91466041a1784135d513a590": {
+          "change": "gain",
+          "failed_stop": "returned_prefix",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(0,4)",
+          "last_predicted_cell": "(0,3)",
+          "failed_path": "up up",
+          "successful_path": "up up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-64a8c97ce44f045c3cda1e3d": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down right",
+          "successful_path": "down right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-8b9a8f3d7473f547dd53c155": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "right right up right",
+          "successful_path": "right right up right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-73a0114d860d8095d172fd33": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,1)",
+          "last_predicted_cell": "(5,0)",
+          "failed_path": "down down left left left down down",
+          "successful_path": "down down left left left down down right",
+          "successful_blocked_premature_valid": 1
+        }
+      }
+    }
+  },
+  "two_stage_raw -> two_stage_gate": {
+    "environment": {
+      "by_failed_trace": {
+        "gain/V_valid_at_non_goal": 6
+      },
+      "cases": {
+        "single_error/random-999a21a28eb79e42925e6634": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "left down down",
+          "successful_path": "left down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-375f8f5784e5781b3039adf3": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,1)",
+          "last_predicted_cell": "(4,0)",
+          "failed_path": "left down down down",
+          "successful_path": "left down down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-805be0786853ba03438e5e30": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(2,4)",
+          "last_predicted_cell": "(2,3)",
+          "failed_path": "right right down right",
+          "successful_path": "right right down right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-7bdb345577a087260e3a69f5": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(1,4)",
+          "last_predicted_cell": "(1,3)",
+          "failed_path": "right down",
+          "successful_path": "right down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-015e2159cabd3d46cc77f60c": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(1,5)",
+          "last_predicted_cell": "(1,4)",
+          "failed_path": "right right right down",
+          "successful_path": "right right right down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-73a0114d860d8095d172fd33": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,1)",
+          "last_predicted_cell": "(5,0)",
+          "failed_path": "down down left left left down down",
+          "successful_path": "down down left left left down down right",
+          "successful_blocked_premature_valid": 0
+        }
+      }
+    },
+    "repair": {
+      "by_failed_trace": {
+        "gain/V_valid_at_non_goal": 29
+      },
+      "cases": {
+        "single_error/random-d5da023a20b211454c058908": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,1)",
+          "last_predicted_cell": "(4,0)",
+          "failed_path": "left down",
+          "successful_path": "left down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-0e4d0a45bc836c9337d0b94e": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,1)",
+          "last_predicted_cell": "(5,0)",
+          "failed_path": "right down left down down down",
+          "successful_path": "right down left down down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-1176c68e75fe2cc5d76a1774": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "down right up",
+          "successful_path": "down right up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-f5c7e6ac2c8b274521a9fb26": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(0,4)",
+          "last_predicted_cell": "(0,3)",
+          "failed_path": "left up",
+          "successful_path": "left up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-b1c94fc3af240be3e0aad39d": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "up",
+          "successful_path": "up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-96b7789d272da9f765eb85a8": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(2,4)",
+          "last_predicted_cell": "(2,3)",
+          "failed_path": "left left right right right up up",
+          "successful_path": "left left right right right up up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-520e9df7818eb3de1e0c8602": {
+          "change": "gain",
+          "failed_stop": "returned_prefix",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(0,4)",
+          "last_predicted_cell": "(0,3)",
+          "failed_path": "left up",
+          "successful_path": "left up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-d69e92b5cf224c0fd04c0cf9": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(2,2)",
+          "last_predicted_cell": "(2,1)",
+          "failed_path": "up right",
+          "successful_path": "up right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-375f8f5784e5781b3039adf3": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,1)",
+          "last_predicted_cell": "(4,0)",
+          "failed_path": "left down down down",
+          "successful_path": "left down down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-2455059784aa43c588db21ef": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "down right right up up left up up right right down down",
+          "successful_path": "down right right up up left up up right right down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-0923e3368f2321e2d3ac3f27": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down down right",
+          "successful_path": "down down right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-158899d810e25ca81b2ee407": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(1,4)",
+          "last_predicted_cell": "(1,3)",
+          "failed_path": "down left up up up up",
+          "successful_path": "down left up up up up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-defd7c4cdad5feee3bc28dcd": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down right",
+          "successful_path": "down right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-c50417a93fad1802366be7c3": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,2)",
+          "last_predicted_cell": "(4,1)",
+          "failed_path": "left up left down down down right down",
+          "successful_path": "left up left down down down right down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-7bdb345577a087260e3a69f5": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(1,4)",
+          "last_predicted_cell": "(1,3)",
+          "failed_path": "right down",
+          "successful_path": "right down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-81272416d803d4386fbb0c01": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,4)",
+          "last_predicted_cell": "(4,3)",
+          "failed_path": "up right",
+          "successful_path": "up right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-84077d1d9790171b03b39fc9": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,1)",
+          "last_predicted_cell": "(5,0)",
+          "failed_path": "down down",
+          "successful_path": "down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-123fb6ac7cb3f3ab8c349489": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down right right right",
+          "successful_path": "down right right right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-fffc35dcfec59cee60d86127": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "right up up",
+          "successful_path": "right up up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-1e64b54b06eaf910976bb977": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(1,5)",
+          "last_predicted_cell": "(1,4)",
+          "failed_path": "up down right",
+          "successful_path": "up down right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-fafbfb3f91794f63f56b9881": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,1)",
+          "last_predicted_cell": "(4,0)",
+          "failed_path": "left down",
+          "successful_path": "left down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-861ce4f513dd5cf422a25a6b": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(4,4)",
+          "last_predicted_cell": "(4,3)",
+          "failed_path": "down down left left down down",
+          "successful_path": "down down left left down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-5d46e501602c227c1a2f5306": {
+          "change": "gain",
+          "failed_stop": "returned_prefix",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(2,1)",
+          "last_predicted_cell": "(2,0)",
+          "failed_path": "left down",
+          "successful_path": "left down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-015e2159cabd3d46cc77f60c": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(1,5)",
+          "last_predicted_cell": "(1,4)",
+          "failed_path": "right right right down",
+          "successful_path": "right right right down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-95bc8cb18ed0b04683fd3edb": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(2,2)",
+          "last_predicted_cell": "(2,1)",
+          "failed_path": "right up",
+          "successful_path": "right up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-91466041a1784135d513a590": {
+          "change": "gain",
+          "failed_stop": "returned_prefix",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(0,4)",
+          "last_predicted_cell": "(0,3)",
+          "failed_path": "up up",
+          "successful_path": "up up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-64a8c97ce44f045c3cda1e3d": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,4)",
+          "last_predicted_cell": "(5,3)",
+          "failed_path": "down right",
+          "successful_path": "down right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-8b9a8f3d7473f547dd53c155": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(3,4)",
+          "last_predicted_cell": "(3,3)",
+          "failed_path": "right right up right",
+          "successful_path": "right right up right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-73a0114d860d8095d172fd33": {
+          "change": "gain",
+          "failed_stop": "returned_plan",
+          "reason": "V_valid_at_non_goal",
+          "goal": "(5,1)",
+          "last_predicted_cell": "(5,0)",
+          "failed_path": "down down left left left down down",
+          "successful_path": "down down left left left down down right",
+          "successful_blocked_premature_valid": 0
+        }
+      }
+    }
+  },
+  "online_gate -> forward_gate": {
+    "environment": {
+      "by_failed_trace": {
+        "gain/attempt_limit_with_repeated_cell": 40
+      },
+      "cases": {
+        "single_error/random-aee2232f715beda0c4bcacb3": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,4)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "up up right right right down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-bcf55448cd524675525935f3": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,5)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "up up right down down right right up right right down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-64cf441ce59a45369fdf12f3": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(1,3)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down left left up up",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-8ed8c3a4cf4ad684b2565dab": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,5)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up right down down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-17d2ad10e04d0cbf3919a673": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,4)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up right down down down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-4a12af15286d5d757c045eaf": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(1,1)",
+          "last_predicted_cell": null,
+          "failed_path": "up left up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up left up left left down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-054ba97368436b502e421eff": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,1)",
+          "last_predicted_cell": null,
+          "failed_path": "down down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "down down down left left up",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-4f29a7a6a1da356c086b0f67": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,1)",
+          "last_predicted_cell": null,
+          "failed_path": "left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right",
+          "successful_path": "left up right right down down down left down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-5162ac5d488fe5b95b987a98": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,5)",
+          "last_predicted_cell": null,
+          "failed_path": "up right down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up right down down down right right right right up up",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-44b278b0a9bc96de914fe8f4": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(0,5)",
+          "last_predicted_cell": null,
+          "failed_path": "right down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "right down right right right up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-f51e8e7e74bbbd583b60baa3": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(0,5)",
+          "last_predicted_cell": null,
+          "failed_path": "up right right down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up right right down right right up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-e4a24c2d1cae12b6d2817091": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,1)",
+          "last_predicted_cell": null,
+          "failed_path": "down right right down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down right right down right down down down left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-872aa61f8b634a1e9ac06053": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up right down down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-65f46ee1c8548308da8c4192": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(0,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "up right right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-67b6c00ecd3d0ef9932147bb": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,2)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up right down down right down down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-1b140cb26ec5cd17861b4c49": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,1)",
+          "last_predicted_cell": null,
+          "failed_path": "down left up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "down left up left left down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-545b4dd8a5ed57b8bd96c02b": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,4)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down right down down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-158899d810e25ca81b2ee407": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(1,4)",
+          "last_predicted_cell": null,
+          "failed_path": "right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left",
+          "successful_path": "right down left left up up up up right",
+          "successful_blocked_premature_valid": 1
+        },
+        "single_error/random-45a9ef7133aa636c8d9274de": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,2)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down down left left left up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-a09dfd6be4e2fecede67a32b": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(0,3)",
+          "last_predicted_cell": null,
+          "failed_path": "right right right right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left",
+          "successful_path": "right right right right up up up left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-fc16b25777c3d787583caa02": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,4)",
+          "last_predicted_cell": null,
+          "failed_path": "down right down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "down right down right right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-415e81bc6f03fe4a0830aaa5": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(1,5)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "down down left left up up up up right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-5877a6378f29d2a8b2eecb06": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,2)",
+          "last_predicted_cell": null,
+          "failed_path": "down down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down down right down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-f7e4dea437e440cb62c3bc04": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,3)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "down right down right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-861b0d1549627663a904e72a": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(0,5)",
+          "last_predicted_cell": null,
+          "failed_path": "up up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up up right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-bfba68bebb122a607c414333": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(1,5)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down right right up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-96aa1e29f0440f078187c774": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up right right down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-132e4fa03a3c3950cad7ec5d": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,5)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "up left down down right right right up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-2c2b4db60f8641df47ccb59b": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,1)",
+          "last_predicted_cell": null,
+          "failed_path": "up right right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right",
+          "successful_path": "up right right down right up up up left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-8c96fae191542e415582d39c": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,3)",
+          "last_predicted_cell": null,
+          "failed_path": "down down right up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down down right up right right down down down down",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-b1407212b3363790d526eb5d": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(1,0)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down left left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-e21beeee8d49c1f4f5e39548": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,2)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down down right right up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-e8fb39610e43713650210200": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,2)",
+          "last_predicted_cell": null,
+          "failed_path": "down down down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down down down down right up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-f37668fe9920228dfe3a6bdd": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,2)",
+          "last_predicted_cell": null,
+          "failed_path": "up up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up up right right down",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-b348629e4ffb519c4fc58e4b": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,5)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down right down right right up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-a766d8256082d33e81fda521": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,0)",
+          "last_predicted_cell": null,
+          "failed_path": "down left left up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "down left left up up left left down down",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-2cb4e52c0c98acb9eb0d05c6": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,5)",
+          "last_predicted_cell": null,
+          "failed_path": "up up up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "up up up right down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-355476f132eab7aea518c88e": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,3)",
+          "last_predicted_cell": null,
+          "failed_path": "down right right right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right",
+          "successful_path": "down right right right right up up up left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-861ce4f513dd5cf422a25a6b": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,4)",
+          "last_predicted_cell": null,
+          "failed_path": "left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left",
+          "successful_path": "left left down down down down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-dc48cc7dc2959b9aaf38d18a": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,4)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down left up up right right down right down right",
+          "successful_blocked_premature_valid": 1
+        }
+      }
+    },
+    "repair": {
+      "by_failed_trace": {
+        "gain/attempt_limit_with_repeated_cell": 20
+      },
+      "cases": {
+        "single_error/random-86474e47d5ecf0d78772ac5f": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,3)",
+          "last_predicted_cell": null,
+          "failed_path": "left up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "left up down right up up right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-df357447902fe1affdfeca40": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,2)",
+          "last_predicted_cell": null,
+          "failed_path": "right down right right up right down down left left down left left right right up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "right down right right up right down down left left down left left right right up up right down right down down down left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-872aa61f8b634a1e9ac06053": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "up down right down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-bcc47081e948ba3a4ae7317c": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,4)",
+          "last_predicted_cell": null,
+          "failed_path": "right right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left",
+          "successful_path": "right right down down left down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-279cc3a5fa73191a71b19a14": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up left left down right down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "up left left down right down up right down down down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-4a12af15286d5d757c045eaf": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(1,1)",
+          "last_predicted_cell": null,
+          "failed_path": "down down up up up left up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down down up up up left up left left down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-4f29a7a6a1da356c086b0f67": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,1)",
+          "last_predicted_cell": null,
+          "failed_path": "left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right",
+          "successful_path": "left right right down down left down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-bcf55448cd524675525935f3": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,5)",
+          "last_predicted_cell": null,
+          "failed_path": "up up right down down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "up up right down down right right up right right down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-e4a24c2d1cae12b6d2817091": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,1)",
+          "last_predicted_cell": null,
+          "failed_path": "down right right down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down right right down right down down down left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-fc16b25777c3d787583caa02": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,4)",
+          "last_predicted_cell": null,
+          "failed_path": "down right down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "down right down up right down right right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-dc48cc7dc2959b9aaf38d18a": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,4)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down left up up right right down right down right",
+          "successful_blocked_premature_valid": 1
+        },
+        "double_error/random-de611b266870eae35fac97f7": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(4,5)",
+          "last_predicted_cell": null,
+          "failed_path": "left up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "left up right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-b1407212b3363790d526eb5d": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(1,0)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down left left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-bfba68bebb122a607c414333": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(1,5)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down right right up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-e8fb39610e43713650210200": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,2)",
+          "last_predicted_cell": null,
+          "failed_path": "down down down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "down down down down right up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-a766d8256082d33e81fda521": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,0)",
+          "last_predicted_cell": null,
+          "failed_path": "right down left left left up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "right down left left left up up left left down down",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-d2c31bb55c7c57c47ce89edf": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(5,0)",
+          "last_predicted_cell": null,
+          "failed_path": "up left up up left left down left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right",
+          "successful_path": "up left up up left left down left up up right right right down down down down left left down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-c59f59b918cd9f2e42081b32": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(3,3)",
+          "last_predicted_cell": null,
+          "failed_path": "left up up up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up",
+          "successful_path": "left up up up down right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-a09dfd6be4e2fecede67a32b": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(0,3)",
+          "last_predicted_cell": null,
+          "failed_path": "right right right right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left right left",
+          "successful_path": "right right right right up up up left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-f7e4dea437e440cb62c3bc04": {
+          "change": "gain",
+          "failed_stop": "attempt_limit",
+          "reason": "attempt_limit_with_repeated_cell",
+          "goal": "(2,3)",
+          "last_predicted_cell": null,
+          "failed_path": "down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down up down",
+          "successful_path": "down right down right right",
+          "successful_blocked_premature_valid": 0
+        }
+      }
+    }
+  },
+  "forward_gate -> backtrack_gate": {
+    "environment": {
+      "by_failed_trace": {
+        "gain/directions_exhausted": 12
+      },
+      "cases": {
+        "single_error/random-abe83d6d921e0af2566b4480": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(4,4)",
+          "last_predicted_cell": null,
+          "failed_path": "right down down left up",
+          "successful_path": "right right right down",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-83f0d41a84bd820d8b80c709": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(0,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up up",
+          "successful_path": "up right down down left left up left up left up up right up right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-a3683f7a3737c569543ed97c": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(3,0)",
+          "last_predicted_cell": null,
+          "failed_path": "left left left",
+          "successful_path": "left up up left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-4b9ed57303e3d200d3f37547": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(4,5)",
+          "last_predicted_cell": null,
+          "failed_path": "down down down left",
+          "successful_path": "down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-4634b1831054ffc18635f0fe": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(2,2)",
+          "last_predicted_cell": null,
+          "failed_path": "right up left",
+          "successful_path": "right right right up up up left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-672814ff17fdb4f9aaf88130": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(4,0)",
+          "last_predicted_cell": null,
+          "failed_path": "left",
+          "successful_path": "right down down down down left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-23160965c469e430d3ee3ff0": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(2,5)",
+          "last_predicted_cell": null,
+          "failed_path": "right right",
+          "successful_path": "right up up right up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-03a5bcdb9f31e9a62af153d7": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(4,3)",
+          "last_predicted_cell": null,
+          "failed_path": "right down",
+          "successful_path": "right right right down down down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-b29c726aca9f0c29cea83197": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(3,1)",
+          "last_predicted_cell": null,
+          "failed_path": "up up up up left down down left up left up left",
+          "successful_path": "up up up up left down down left down left left up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-e18d61f67ff136f4dada7710": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(1,1)",
+          "last_predicted_cell": null,
+          "failed_path": "up left left left left left",
+          "successful_path": "up left left left up up left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-ba3639091b6742edc9e5ba3c": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(3,3)",
+          "last_predicted_cell": null,
+          "failed_path": "right down left",
+          "successful_path": "right right up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-45d5b75c7decac79ab840a2c": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(2,0)",
+          "last_predicted_cell": null,
+          "failed_path": "left left left",
+          "successful_path": "down down left left left",
+          "successful_blocked_premature_valid": 0
+        }
+      }
+    },
+    "repair": {
+      "by_failed_trace": {
+        "gain/directions_exhausted": 11
+      },
+      "cases": {
+        "single_error/random-65f46ee1c8548308da8c4192": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(0,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up down",
+          "successful_path": "up right right right",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-672814ff17fdb4f9aaf88130": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(4,0)",
+          "last_predicted_cell": null,
+          "failed_path": "left",
+          "successful_path": "right down down down down left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-5b1a6271b0290b201cf51846": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(5,3)",
+          "last_predicted_cell": null,
+          "failed_path": "left down left left down left down left up",
+          "successful_path": "left down left left down left up up up right right right down down down down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "single_error/random-83f0d41a84bd820d8b80c709": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(0,3)",
+          "last_predicted_cell": null,
+          "failed_path": "left left down right right right up left up up",
+          "successful_path": "left left down right right right up left up right right up up left up left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-03a5bcdb9f31e9a62af153d7": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(4,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up right down down",
+          "successful_path": "up right down right right down down down left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-b29c726aca9f0c29cea83197": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(3,1)",
+          "last_predicted_cell": null,
+          "failed_path": "up up up up left down down left up left up left",
+          "successful_path": "up up up up left down down left down left left up",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-45d5b75c7decac79ab840a2c": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(2,0)",
+          "last_predicted_cell": null,
+          "failed_path": "left left left",
+          "successful_path": "left left right right down down left left left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-96aa1e29f0440f078187c774": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(2,3)",
+          "last_predicted_cell": null,
+          "failed_path": "up down",
+          "successful_path": "up right right down down right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-355476f132eab7aea518c88e": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(2,3)",
+          "last_predicted_cell": null,
+          "failed_path": "down right right right left left left",
+          "successful_path": "down right right right right up up up left",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-ba3639091b6742edc9e5ba3c": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(3,3)",
+          "last_predicted_cell": null,
+          "failed_path": "down up right down",
+          "successful_path": "down up right right up right",
+          "successful_blocked_premature_valid": 0
+        },
+        "double_error/random-e18d61f67ff136f4dada7710": {
+          "change": "gain",
+          "failed_stop": "directions_exhausted",
+          "reason": "directions_exhausted",
+          "goal": "(1,1)",
+          "last_predicted_cell": null,
+          "failed_path": "down left left left left left",
+          "successful_path": "down left left left left right up up up up left",
+          "successful_blocked_premature_valid": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "weights": "759c7359c31a8685f087ad0636fa97888ef11262d5b7ce931edb7526b975a355",
+  "checkpoint": {
+    "arm": "uniform",
+    "epoch": 3,
+    "updates": 375,
+    "completed_by_task": {
+      "C": 125,
+      "GV": 250
+    },
+    "model_sha256": "759c7359c31a8685f087ad0636fa97888ef11262d5b7ce931edb7526b975a355"
+  },
+  "prompts": {
+    "G": "6938c35a2f20f71ddaa786089ffa805c32f09840bb37aaf652e762b0b3e31517",
+    "C": "dc7054c17db1b4fd06147d4d5fb656c18ab1737eb8432398fc3f112458b6909d",
+    "V": "ec4b2daf97f69886c1ee19637495a602382b1e8f13b3b99389d467f8ce5f23bd"
+  },
+  "inputs": {
+    "dev": "28e297d30f18182ab956c76c41f96c051d763bd41c08ce8fdc764fa23163442d",
+    "single_error": "7f826406a8b7b938f8b1c712d61a6f34cdb5f06625ea0f4c9a44b05a1307412e",
+    "double_error": "2e5570557b5b00421cac5e9cabae4110d2449f383386388b18608effcb915049"
+  },
+  "source_splits": {
+    "dev": "6b60713aa88053bacbe2a009c68baf69d51a1f3121390d0aea1c7f256a92bb3a",
+    "single_error": "c116721b9c80518012dafbc85fe7ff8666c25363be86ab0f833e283dff5752ff",
+    "double_error": "a50e542cc4c599848d40d78f93ea65425bce710394e8fd4053254820efd76029"
+  },
+  "held_out": {
+    "dev": {
+      "role": "model_selection",
+      "n": 100,
+      "layouts": 59,
+      "classes": {
+        "valid": 50,
+        "goal_not_reached": 30,
+        "out_of_bounds": 6,
+        "obstacle_collision": 4,
+        "invalid_action_token": 10
+      }
+    },
+    "single_error": {
+      "role": "test",
+      "n": 200,
+      "layouts": 200,
+      "classes": {
+        "out_of_bounds": 50,
+        "invalid_action_token": 50,
+        "obstacle_collision": 50,
+        "goal_not_reached": 50
+      },
+      "changed_candidates": 9,
+      "replaced_action_occurrences": 9
+    },
+    "double_error": {
+      "role": "validation",
+      "n": 200,
+      "layouts": 200,
+      "classes": {
+        "out_of_bounds": 65,
+        "invalid_action_token": 67,
+        "obstacle_collision": 68
+      },
+      "changed_candidates": 19,
+      "replaced_action_occurrences": 20
+    }
+  },
+  "dataset_source": {
+    "ref": "hope_dataset",
+    "commit": "d88f85b872560f9313ac4319cdd5fa86151c0780",
+    "replacement_manifest_sha256": "1de49a9449254f1531b376eca0e945037bea095654d07ece35c09fe8cf54a5c7"
+  },
+  "official_executor": "375462625e1c133d5b469037c03a18cbc33160a31b2ba88a0da89a127364a6e4",
+  "training": {
+    "states": 4000,
+    "rows_by_task": {
+      "G": 4000,
+      "C": 16400,
+      "V": 16400
+    },
+    "seed": 42
+  },
+  "runtime_base": "dfe7141a77287886527d9e0e89410f5de42f1f2e",
+  "publication_base": "80d9ad9d3ff4923827f7af2e078b261beb01069d",
+  "gpu": "NVIDIA GeForce RTX 3050",
+  "max_proposals": {
+    "direct": 36,
+    "continuation": 36
+  }
+}

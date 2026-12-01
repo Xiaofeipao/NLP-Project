@@ -1,0 +1,29 @@
+{
+  "identity": {
+    "arm": "memory_agree",
+    "checkpoint": "wall",
+    "split": "dev",
+    "device": "cuda",
+    "weights": "759c7359c31a8685f087ad0636fa97888ef11262d5b7ce931edb7526b975a355",
+    "inputs": "28e297d30f18182ab956c76c41f96c051d763bd41c08ce8fdc764fa23163442d",
+    "source": "6b60713aa88053bacbe2a009c68baf69d51a1f3121390d0aea1c7f256a92bb3a",
+    "prompts": {
+      "G": "6938c35a2f20f71ddaa786089ffa805c32f09840bb37aaf652e762b0b3e31517",
+      "C": "dc7054c17db1b4fd06147d4d5fb656c18ab1737eb8432398fc3f112458b6909d",
+      "V": "ec4b2daf97f69886c1ee19637495a602382b1e8f13b3b99389d467f8ce5f23bd"
+    },
+    "design": "638e6a5372132f8694a49c21cf5ea0650d807d4a2df96693a74ec0f375819549",
+    "runner": "3005efa3962286d5feb42200e3d03a336a70efe3a5befb632b6f073740adffe0",
+    "online_code": "3fd7f1a180a2dbba7f0746d6baa78d1f2e8fb0b1b4fb5d6c55da1dae13077c76",
+    "policy_code": "a9ab53809e9edbea6f399afd66b2916f3e35fd0869b63ffdcaff9839049398c4",
+    "grader_code": "630f2c271eff5bafe6807246e68d9870ae90b3b3e2f0e09e97f052980db76a3d",
+    "model_code": "57a146a389841bf9b0544eca75a88308f7a4c6343101e1840511db136500e2e6"
+  },
+  "files": {
+    "metrics.json": "b2d95571432a62a977dd565c74d63a634a6812926c30cc073836eb6f9d6adcc9",
+    "candidates.jsonl": "96029d5c9641c8c4040dbd0868ac0563b723adfc6a592f36e1ca6c6bf8cd456a",
+    "environments.jsonl": "137079db26c80f3116656029b9aac2154832885a2f8c2ad851fb9ea6ebbeed16",
+    "candidate_scores.jsonl": "11d5ea0acb8eaa5f827a81e2c599c9ff67a45ea9e531fcd98be793358145f786",
+    "environment_scores.jsonl": "02d40b557e6dd3f59b2f300d7a8d2af86dd7e3870ccf016ea3c93ecf0b0469fc"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "model": "wall",
+  "arm": "memory_agree",
+  "dev": {
+    "wall/original": {
+      "eligible": true,
+      "exact_preserved": true,
+      "candidate": 0.9,
+      "environment": 0.8367346938775511,
+      "requests": 5007
+    },
+    "wall/online": {
+      "eligible": false,
+      "exact_preserved": true,
+      "candidate": 0.9,
+      "environment": 0.7959183673469388,
+      "requests": 2820
+    },
+    "wall/memory": {
+      "eligible": true,
+      "exact_preserved": true,
+      "candidate": 0.96,
+      "environment": 0.9387755102040817,
+      "requests": 1813
+    },
+    "wall/memory_agree": {
+      "eligible": true,
+      "exact_preserved": true,
+      "candidate": 1.0,
+      "environment": 0.9795918367346939,
+      "requests": 1825
+    },
+    "open/original": {
+      "eligible": true,
+      "exact_preserved": true,
+      "candidate": 0.9,
+      "environment": 0.8163265306122449,
+      "requests": 5857
+    },
+    "open/online": {
+      "eligible": false,
+      "exact_preserved": true,
+      "candidate": 0.9,
+      "environment": 0.7755102040816326,
+      "requests": 3060
+    },
+    "open/memory": {
+      "eligible": true,
+      "exact_preserved": true,
+      "candidate": 0.96,
+      "environment": 0.9387755102040817,
+      "requests": 1682
+    },
+    "open/memory_agree": {
+      "eligible": true,
+      "exact_preserved": true,
+      "candidate": 0.98,
+      "environment": 0.9795918367346939,
+      "requests": 1694
+    }
+  },
+  "design": "638e6a5372132f8694a49c21cf5ea0650d807d4a2df96693a74ec0f375819549",
+  "dev_receipts": {
+    "wall/original": "23b94857b0e2f73d12f60d729feae71239b7bd42d56b905c6ee8e37e4a963cc6",
+    "wall/online": "75b0c5a1c662aa26abf4474fecf5588d203df96958bdeab34089d07025b309fa",
+    "wall/memory": "67df40cdd26f3dadb094e51a5079df38a72d81a707034238603e2ff3560c250b",
+    "wall/memory_agree": "7e2cca0fd5af6e9d02598116133c05f4c5f727aea8899b19c27348064ba2ae1f",
+    "open/original": "7dd6cd1674de65f694ac4e7e1293c44e2c5d9e63ef42299532c5b7484d33120e",
+    "open/online": "9b731e4ca05b52bd6e8dd08cb9e898b8cb4c3c5f64f7de648042eb5422b37118",
+    "open/memory": "1a533ae5871f15163e236d6fc7fdf3a0f0248a38cad88cf6ca7306e4f703c8e4",
+    "open/memory_agree": "e71e6a1c2c4b4b898356df6bfa3dfc975b9019cbb01391f795df04e7738b6064"
+  }
+}

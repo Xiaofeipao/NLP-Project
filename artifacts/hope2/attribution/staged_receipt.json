@@ -1,0 +1,32 @@
+{
+  "weights": "759c7359c31a8685f087ad0636fa97888ef11262d5b7ce931edb7526b975a355",
+  "seconds": 231.49638175964355,
+  "receipts": {
+    "single_error": {
+      "checked": {
+        "two_stage_raw": 200,
+        "two_stage_gate": 200,
+        "two_stage_forward_raw": 200,
+        "two_stage_forward_gate": 200,
+        "two_stage_backtrack_raw": 200,
+        "two_stage_backtrack_gate": 200
+      },
+      "inputs": "7f826406a8b7b938f8b1c712d61a6f34cdb5f06625ea0f4c9a44b05a1307412e",
+      "direct": "ba9856dbcc211df715ef088868a3df88b780ddbe6f405476ea0075cc0af3b9fc"
+    },
+    "double_error": {
+      "checked": {
+        "two_stage_raw": 200,
+        "two_stage_gate": 200,
+        "two_stage_forward_raw": 200,
+        "two_stage_forward_gate": 200,
+        "two_stage_backtrack_raw": 200,
+        "two_stage_backtrack_gate": 200
+      },
+      "inputs": "2e5570557b5b00421cac5e9cabae4110d2449f383386388b18608effcb915049",
+      "direct": "7408eb310303c58f0c8cd7448b7edd4a01553c7df5432f3a51013d3e1cbaf28d"
+    }
+  },
+  "code": "bca576b71e4511dba9f69c2540d68049aca38ee34a7653e58ba4a163eafd0ed5",
+  "primary_bundle": "ccf232b0ab90bc82a2c92935b2ae2419cd4fc960bafee0162cedca7ce0e18c30"
+}

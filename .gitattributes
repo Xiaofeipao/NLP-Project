@@ -43,3 +43,4 @@ artifacts/flan_swap64_ab/models/shared4000-epoch3/model-*.safetensors filter=lfs
 artifacts/flan_swap64_ab/models/shared4000-epoch3/model-00027-of-00028.safetensors -filter binary
 artifacts/flan_swap64_ab/models/shared4000-epoch3/model-00028-of-00028.safetensors -filter binary
 data/random_errors_20261123/** whitespace=cr-at-eol
+experiments/part1_baseline/online.py text eol=lf
