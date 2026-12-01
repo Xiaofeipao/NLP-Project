@@ -37,12 +37,13 @@ python scripts/fetch_official.py
 python -m experiments.part1_baseline.hope2_evaluate score single_error --directory artifacts/hope2/results/single_error/staged
 ```
 
-推理时通过 `--checkpoint` 指定同一份 Flan-T5-base 检查点目录。此次发布包含推理代码、G/C/V 提示和实验结果。需要另行提供检查点，程序会校验 [实验清单](protocol.json) 记录的 SHA-256。
+两种方案共用[两句墙定义版的第三轮 Flan-T5-base 检查点](models/wall-pair-epoch3/)。这是上表实际评测的权重，完整文件为 990,345,064 字节，通过 Git LFS 下载。推理入口会按[实验清单](protocol.json)核对权重和提示的 SHA-256。配置和分词器也随检查点发布。[全部模型文件校验和](models/wall-pair-epoch3/sha256.json) · [Apache 2.0 许可证](../part1_baseline/models/LICENSE)
 
 ```sh
-python -m experiments.part1_baseline.hope2 generate --mode staged --grid artifacts/hope2/example_grid.json --checkpoint /path/to/model
-python -m experiments.part1_baseline.hope2 verify --grid artifacts/hope2/example_grid.json --candidate "left up left" --checkpoint /path/to/model
-python -m experiments.part1_baseline.hope2_evaluate predict double_error --mode online --directory outputs/hope2_online_double --checkpoint /path/to/model
+git lfs pull --include="artifacts/hope2/models/wall-pair-epoch3/model.safetensors" --exclude=""
+python -m experiments.part1_baseline.hope2 generate --mode staged --grid artifacts/hope2/example_grid.json --checkpoint artifacts/hope2/models/wall-pair-epoch3
+python -m experiments.part1_baseline.hope2 verify --grid artifacts/hope2/example_grid.json --candidate "left up left" --checkpoint artifacts/hope2/models/wall-pair-epoch3
+python -m experiments.part1_baseline.hope2_evaluate predict double_error --mode online --directory outputs/hope2_online_double --checkpoint artifacts/hope2/models/wall-pair-epoch3
 ```
 
 [模型提示](prompts/) · [推理入口](../../experiments/part1_baseline/hope2.py) · [离线复核入口](../../experiments/part1_baseline/hope2_evaluate.py)
