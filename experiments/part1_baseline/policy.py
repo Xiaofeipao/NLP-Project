@@ -38,7 +38,7 @@ def direct(case, prompts, limit=LIMIT):
     return dict(id=case["id"], plan=" ".join(moves), status=status, trace=trace)
 
 
-def episode(case, prompts, limit=LIMIT, feedback=None, *, soft_revisit=False):
+def episode(case, prompts, limit=LIMIT, feedback=None, *, endpoint=False, soft_revisit=False):
     state = fields(case["grid"])
     actions = case["candidate"].split()
     prefix, verification_trace, repair_trace = [], [], []
@@ -58,6 +58,10 @@ def episode(case, prompts, limit=LIMIT, feedback=None, *, soft_revisit=False):
         if verdict not in LABELS or (cell == "no_coordinate" and verdict in LEGAL):
             event["failure"] = "incompatible_V"
         return event
+
+    def accept_endpoint(v_arrived):
+        # Only called at an original Hope delivery decision.
+        return v_arrived and (not endpoint or state["current"] == state["goal"])
 
     def finish(verification, status):
         return dict(
@@ -88,11 +92,11 @@ def episode(case, prompts, limit=LIMIT, feedback=None, *, soft_revisit=False):
         state["current"], arrived = event["cell"], verdict == "valid"
     else:
         # Source grids require distinct Start and Goal, so an empty path ends short at step 1.
-        if arrived:
+        if accept_endpoint(arrived):
             return finish(dict(label="valid", step=None, reason=None), "unchanged")
         verification = dict(label="invalid", step=len(actions) + 1, reason="goal_not_reached")
 
-    if arrived:
+    if accept_endpoint(arrived):
         return finish(verification, "returned_prefix")
     for _ in range(limit):
         ranked = yield "G", prompts["G"].format(**state)
@@ -117,7 +121,7 @@ def episode(case, prompts, limit=LIMIT, feedback=None, *, soft_revisit=False):
             visits[event["cell"]] += 1
         prefix.append(action)
         state["current"] = event["cell"]
-        if event["verdict"] == "valid":
+        if accept_endpoint(event["verdict"] == "valid"):
             return finish(verification, "returned_plan")
     return finish(verification, "attempt_limit")
 
