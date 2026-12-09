@@ -10,6 +10,8 @@ Flan-T5-base and BART-base shared a training budget and were compared on develop
 - [Individual improvements](02_improvements/) change the wall prompt at inference, penalize revisits during action ranking, check the predicted goal at delivery, or remove loops from completed paths.
 - [Combined improvements](03_combined_improvements/) apply the first three changes during repair and add loop removal to successful end-to-end paths.
 
+**Soft revisit penalty.** At the current cell, remove directions already rejected there, preserving G's order. Rank the remaining directions from zero and score each by `remaining rank + 2 * visits to C's predicted landing cell`. Choose the lowest score, breaking ties by the remaining order. For example, if G proposes up, left, right and left was rejected, up and right receive ranks 0 and 1. [Implementation](01_baseline/engine/policy.py)
+
 ## Evaluation and results
 
 [Repair](04_evaluation/repair/) starts with a supplied invalid candidate. Each error split contains 200 candidates. [End-to-end evaluation](04_evaluation/end_to_end/) starts with the map alone. Its success and optimality rates both use all 400 environments as the denominator. Optimality requires a legal path that reaches the goal in the shortest possible number of moves. Loop removal applies only to final successful end-to-end paths.
@@ -27,7 +29,7 @@ Flan-T5-base and BART-base shared a training budget and were compared on develop
 
 The [original executor](vendor/ppnl/executor-point-sg.py) checks actions against the grid. Model selection uses it to grade submitted paths. The six-method evaluation uses the [shared grid implementation](ppnl/core.py) for execution and shortest-path scoring.
 
-The historical Hope experiment also tested executor feedback during repair of model-generated drafts. The model proposed the replacement actions. Across 400 map-only environments, this pipeline reached the goal on 324 (81.00%) and found a shortest path on 321 (80.25%). These rates measure the complete feedback pipeline. [Original per-split results](https://github.com/Xiaofeipao/NLP-Project/blob/80d9ad9d3ff4923827f7af2e078b261beb01069d/artifacts/part1_baseline/project_metrics.json).
+The historical Hope experiment also tested executor feedback during repair of model-generated drafts. The model proposed the replacement actions. Across 400 end-to-end evaluations, this pipeline reached the goal on 324 (81.00%) and found a shortest path on 321 (80.25%). These rates measure the complete feedback pipeline. [Original per-split results](https://github.com/Xiaofeipao/NLP-Project/blob/80d9ad9d3ff4923827f7af2e078b261beb01069d/artifacts/part1_baseline/project_metrics.json).
 
 ## Reproduction
 
@@ -35,7 +37,21 @@ Run `git lfs pull` after cloning, install the CUDA environment listed in require
 
 01_baseline contains the checkpoint, original prompts, shared G/C/V engine and model selection evidence. 02_improvements contains the inference wall prompt, revisit ranking, delivery check and final loop removal. 03_combined_improvements describes composition. 04_evaluation/repair scores each supplied-error split independently. 04_evaluation/end_to_end generates its own draft from each map.
 
-Development selection: run `python 01_baseline/model_selection/select.py` to score both bundled checkpoints. The original training recipe and frozen training corpus are provided for reference. Full inference uses CUDA BF16.
+### Development checkpoint selection
+
+From the repository root, use the module entry point:
+
+```shell
+python -m 01_baseline.model_selection.select
+```
+
+Launching the file by path puts its directory on the import path. Its filename, `select.py`, can then shadow Python's standard-library `select` module during the PyTorch import. Module invocation avoids that name collision.
+
+The script verifies both checkpoint hashes and checks that the selected family matches `primary_model` in [selection.json](01_baseline/model_selection/selection.json). For numerical reproduction, compare the printed `direct`, `structured_macro_f1`, `repair` and `score` values for **each** family with its entry in the frozen record. The winner assertion can pass even when individual scores differ. Development assessment can reuse an existing evaluation receipt; use a fresh checkout for an independent rerun.
+
+### Validation status
+
+The review of commit `0c370e3` reported syntax checks on 17 Python files, Git LFS and SHA-256 verification of both checkpoints, and CPU smoke tests for planning and repair with the pinned Transformers version. It also checked the labels and shortest-path lengths for all 400 evaluation inputs. The six published result rows still await an independent full CUDA rerun of this packaged branch.
 
 To repeat training, supply the two pretrained base directories (base IDs, pinned revisions and SHA-256 in 01_baseline/engine/protocol.py). Run `python -m 01_baseline.engine.protocol` followed by `python -m 01_baseline.engine.study --bases PATH`. Each base directory must include upstream_revision.txt. Scoring or reproducing the final table uses the bundled fine-tuned weights directly.
 
