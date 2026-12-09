@@ -51,7 +51,7 @@ The script verifies both checkpoint hashes and checks that the selected family m
 
 ### Validation status
 
-The review of commit `0c370e3` reported syntax checks on 17 Python files, Git LFS and SHA-256 verification of both checkpoints, and CPU smoke tests for planning and repair with the pinned Transformers version. It also checked the labels and shortest-path lengths for all 400 evaluation inputs. The six published result rows still await an independent full CUDA rerun of this packaged branch.
+The review of commit `0c370e3` reported syntax checks on 17 Python files, Git LFS and SHA-256 verification of both checkpoints, and CPU smoke tests for planning and repair with the pinned Transformers version. It also checked the labels and shortest-path lengths for all 400 evaluation inputs. A subsequent CUDA run of `python reproduce.py` at commit `ba53fd9` regenerated predictions from the frozen Flan-T5-base checkpoint and matched all six published rows in `04_evaluation/results.csv`. This run covers the six final configurations; development checkpoint selection has its own entry point above.
 
 To repeat training, supply the two pretrained base directories (base IDs, pinned revisions and SHA-256 in 01_baseline/engine/protocol.py). Run `python -m 01_baseline.engine.protocol` followed by `python -m 01_baseline.engine.study --bases PATH`. Each base directory must include upstream_revision.txt. Scoring or reproducing the final table uses the bundled fine-tuned weights directly.
 
