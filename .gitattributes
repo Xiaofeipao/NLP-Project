@@ -1,0 +1,5 @@
+*.safetensors filter=lfs diff=lfs merge=lfs -text
+*.jsonl -text
+*.txt -text
+*.json -text
+vendor/ppnl/*.py -text

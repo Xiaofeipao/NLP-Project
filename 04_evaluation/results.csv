@@ -1,0 +1,7 @@
+Method,Single-error repair,Double-error repair,End-to-end success,End-to-end optimality
+Baseline,82.5%,70.5%,77.75%,76.75%
+Prompt engineering,82%,69%,77.75%,76.75%
+Soft revisit penalty,89.5%,85%,92.5%,79.25%
+Final goal check,92%,83%,80.25%,79.25%
+Loop removal,N/A,N/A,77.75%,76.75%
+Combined improvements,99.5%,97.5%,96.5%,90.25%
