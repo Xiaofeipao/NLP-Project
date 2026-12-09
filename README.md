@@ -1,4 +1,35 @@
-# Selected methods
+# Language-model planning on 6×6 grids
+
+This project tests whether verification and repair improve a fine-tuned planner. G ranks the next action, C predicts its landing cell and V classifies the landing cell. During repair the planner keeps the accepted prefix and proposes a new suffix.
+
+## Model selection and methods
+
+Flan-T5-base and BART-base shared a training budget and were compared on development data. The selection score averaged direct planning success, structured verification macro-F1 and repair success on invalid candidates. Flan-T5-base scored 81.23% and BART-base scored 72.76%. All six configurations below use the selected Flan-T5-base weights.
+
+- [Baseline and model selection](01_baseline/model_selection/README.md) documents the comparison. The checkpoint, original prompts and shared inference engine live under 01_baseline.
+- [Individual improvements](02_improvements/) change the wall prompt at inference, penalize revisits during action ranking, check the predicted goal at delivery, or remove loops from completed paths.
+- [Combined improvements](03_combined_improvements/) apply the first three changes during repair and add loop removal to successful end-to-end paths.
+
+## Evaluation and results
+
+[Repair](04_evaluation/repair/) starts with a supplied invalid candidate. Each error split contains 200 candidates. [End-to-end evaluation](04_evaluation/end_to_end/) starts with the map alone. Its success and optimality rates both use all 400 environments as the denominator. Optimality requires a legal path that reaches the goal in the shortest possible number of moves. Loop removal applies only to final successful end-to-end paths.
+
+| Method | Single-error repair | Double-error repair | End-to-end success | End-to-end optimality |
+|---|---:|---:|---:|---:|
+| Baseline | 82.5% | 70.5% | 77.75% | 76.75% |
+| Prompt engineering | 82% | 69% | 77.75% | 76.75% |
+| Soft revisit penalty | 89.5% | 85% | 92.5% | 79.25% |
+| Final goal check | 92% | 83% | 80.25% | 79.25% |
+| Loop removal | N/A | N/A | 77.75% | 76.75% |
+| Combined improvements | 99.5% | 97.5% | 96.5% | 90.25% |
+
+## What the executor measures
+
+The [original executor](vendor/ppnl/executor-point-sg.py) checks actions against the grid. Model selection uses it to grade submitted paths. The six-method evaluation uses the [shared grid implementation](ppnl/core.py) for execution and shortest-path scoring.
+
+The historical Hope experiment also tested executor feedback during repair of model-generated drafts. The model proposed the replacement actions. Across 400 map-only environments, this pipeline reached the goal on 324 (81.00%) and found a shortest path on 321 (80.25%). These rates measure the complete feedback pipeline. [Original per-split results](https://github.com/Xiaofeipao/NLP-Project/blob/80d9ad9d3ff4923827f7af2e078b261beb01069d/artifacts/part1_baseline/project_metrics.json).
+
+## Reproduction
 
 Run `git lfs pull` after cloning, install the CUDA environment listed in requirements.txt, then run `python reproduce.py` from this directory. The runner uses the bundled original Hope Flan-T5-base checkpoint, verifies both frozen splits, regenerates all predictions, and compares outputs/results.csv with the published six rows. GPU batching and cache order follow the recorded runs.
 
@@ -7,3 +38,4 @@ Run `git lfs pull` after cloning, install the CUDA environment listed in require
 Development selection: run `python 01_baseline/model_selection/select.py` to score both bundled checkpoints. The original training recipe and frozen training corpus are provided for reference. Full inference uses CUDA BF16.
 
 To repeat training, supply the two pretrained base directories (base IDs, pinned revisions and SHA-256 in 01_baseline/engine/protocol.py). Run `python -m 01_baseline.engine.protocol` followed by `python -m 01_baseline.engine.study --bases PATH`. Each base directory must include upstream_revision.txt. Scoring or reproducing the final table uses the bundled fine-tuned weights directly.
+
