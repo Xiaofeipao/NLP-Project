@@ -33,7 +33,15 @@ The historical Hope experiment also tested executor feedback during repair of mo
 
 ## Reproduction
 
-Run `git lfs pull` after cloning, install the CUDA environment listed in requirements.txt, then run `python reproduce.py` from this directory. The runner uses the bundled original Hope Flan-T5-base checkpoint, verifies both frozen splits, regenerates all predictions, and compares outputs/results.csv with the published six rows. GPU batching and cache order follow the recorded runs.
+Clone the lowercase `final` branch and fetch its checkpoint files with Git LFS.
+
+```shell
+git clone --branch final --single-branch https://github.com/Xiaofeipao/NLP-Project.git
+cd NLP-Project
+git lfs pull
+```
+
+Install the CUDA environment listed in requirements.txt, then run `python reproduce.py` from the repository root. The runner uses the bundled original Hope Flan-T5-base checkpoint, verifies both frozen splits, regenerates all predictions, and compares outputs/results.csv with the published six rows. GPU batching and cache order follow the recorded runs.
 
 01_baseline contains the checkpoint, original prompts, shared G/C/V engine and model selection evidence. 02_improvements contains the inference wall prompt, revisit ranking, delivery check and final loop removal. 03_combined_improvements describes composition. 04_evaluation/repair scores each supplied-error split independently. 04_evaluation/end_to_end generates its own draft from each map.
 
@@ -53,5 +61,12 @@ The script verifies both checkpoint hashes and checks that the selected family m
 
 The review of commit `0c370e3` reported syntax checks on 17 Python files, Git LFS and SHA-256 verification of both checkpoints, and CPU smoke tests for planning and repair with the pinned Transformers version. It also checked the labels and shortest-path lengths for all 400 evaluation inputs. A subsequent CUDA run of `python reproduce.py` at commit `ba53fd9` regenerated predictions from the frozen Flan-T5-base checkpoint and matched all six published rows in `04_evaluation/results.csv`. This run covers the six final configurations; development checkpoint selection has its own entry point above.
 
-To repeat training, supply the two pretrained base directories (base IDs, pinned revisions and SHA-256 in 01_baseline/engine/protocol.py). Run `python -m 01_baseline.engine.protocol` followed by `python -m 01_baseline.engine.study --bases PATH`. Each base directory must include upstream_revision.txt. Scoring or reproducing the final table uses the bundled fine-tuned weights directly.
+### Retraining both baseline models
+
+Pass the parent directory of the two pretrained checkpoints to `--bases`. For example, if that directory is named `bases`, place the Flan-T5-base files in `bases/flan_t5_base/` and the BART-base files in `bases/bart_base/`. Each model directory must also contain an `upstream_revision.txt` file with its pinned revision. The [training protocol](01_baseline/engine/protocol.py) lists both model IDs, revisions and weight hashes.
+
+```shell
+python -m 01_baseline.engine.protocol
+python -m 01_baseline.engine.study --bases bases
+```
 

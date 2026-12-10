@@ -1,4 +1,4 @@
 # Soft revisit penalty
 
-During repair, rank each available move by its original rank plus twice the number of visits to its predicted landing cell. Choose the lowest score.
+During repair, remove moves already rejected at the current cell and keep the remaining moves in G's order. Number them from zero. For each move, add twice the visit count of C's predicted landing cell to that move's new rank. Choose the lowest score. If scores tie, choose the earlier move in G's order. [Repair implementation](../../01_baseline/engine/policy.py)
 
