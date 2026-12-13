@@ -1,0 +1,36 @@
+{
+  "single_error": {
+    "direct": {
+      "feasible": 135,
+      "success": 121,
+      "optimal": 120
+    },
+    "self_repair": {
+      "feasible": 164,
+      "success": 159,
+      "optimal": 158
+    },
+    "executor_repair": {
+      "feasible": 166,
+      "success": 166,
+      "optimal": 165
+    }
+  },
+  "double_error": {
+    "direct": {
+      "feasible": 146,
+      "success": 127,
+      "optimal": 125
+    },
+    "self_repair": {
+      "feasible": 157,
+      "success": 152,
+      "optimal": 149
+    },
+    "executor_repair": {
+      "feasible": 158,
+      "success": 158,
+      "optimal": 156
+    }
+  }
+}

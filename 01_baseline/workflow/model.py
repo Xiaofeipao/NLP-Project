@@ -2,7 +2,6 @@
 
 from functools import lru_cache
 from pathlib import Path
-import shutil
 
 import torch
 from torch.nn import functional as F
@@ -10,7 +9,7 @@ from tokenizers import Tokenizer
 from transformers import AutoModelForSeq2SeqLM
 from transformers.modeling_outputs import BaseModelOutput
 
-from .protocol import LABELS, MOVES, put, read
+from .io import LABELS, MOVES
 
 
 def padded(rows, fill, device):
@@ -38,13 +37,13 @@ class Network:
         if config.model_type == "t5":
             assert not getattr(config, "scale_decoder_outputs", False)
             assert self.model.lm_head.weight is not self.model.shared.weight
-        self.label_ids = [self.target(x)[0] for x in LABELS]
+        self.label_ids = [self.encode_target(x)[0] for x in LABELS]
         if len(set(self.label_ids)) != len(LABELS):
             raise ValueError("Verifier labels share a first content token")
-        self.moves = [self.target(a) for a in MOVES]
+        self.moves = [self.encode_target(a) for a in MOVES]
 
     @lru_cache(maxsize=512)
-    def target(self, text):
+    def encode_target(self, text):
         ids = self.tok.encode(text).ids
         assert ids[-1] == self.eos and self.tok.decode(ids) == text
         if self.bos is not None:
@@ -80,31 +79,6 @@ class Network:
                 use_cache=False,
             )
         return out.logits[:, len(self.prefix) - 1 :], targets
-
-    def loss(self, inputs, choices, classes):
-        logits, targets = self.logits(inputs, choices)
-        counts = [len(c) for c in choices]
-        seq, nseq, ver, gold = [], [], [], []
-        offset = 0
-        for n, cls in zip(counts, classes, strict=True):
-            if cls is None:
-                seq.extend(range(offset, offset + n))
-                nseq.append(n)
-            else:
-                assert n == 1
-                ver.append(offset)
-                gold.append(cls)
-            offset += n
-        sequence_loss = verdict_loss = iter(())
-        if seq:
-            lp = -F.cross_entropy(logits[seq].float().transpose(1, 2), targets[seq], reduction="none").sum(
-                dim=1
-            )
-            sequence_loss = iter([-part.logsumexp(0) for part in lp.split(nseq)])
-        if ver:
-            scores = logits[ver, 0][:, self.label_ids].float()
-            verdict_loss = iter(F.cross_entropy(scores, targets.new_tensor(gold), reduction="none").unbind())
-        return torch.stack([next(sequence_loss) if cls is None else next(verdict_loss) for cls in classes])
 
     @torch.inference_mode()
     def predict(self, task, texts):
@@ -151,21 +125,3 @@ class Network:
                 else:
                     raise ValueError(task)
         return result
-
-    def save(self, base, folder):
-        self.model.save_pretrained(folder)
-        if self.model.config.model_type == "t5":
-            config = read(folder / "config.json")
-            config.update(tie_word_embeddings=False, scale_decoder_outputs=False)
-            put(folder / "config.json", config)
-        for name in (
-            "tokenizer.json",
-            "tokenizer_config.json",
-            "special_tokens_map.json",
-            "spiece.model",
-            "merges.txt",
-            "vocab.json",
-            "added_tokens.json",
-        ):
-            if (base / name).exists():
-                shutil.copyfile(base / name, folder / name)

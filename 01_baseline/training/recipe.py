@@ -1,26 +1,15 @@
-"""Freeze the Part 1 comparison using the original coordinates, prompts and PPNL cases."""
+"""Freeze the inputs and training schedule for the historical model comparison."""
 
-import hashlib
-import json
-import random
-import time
 from collections import Counter, defaultdict
 from fractions import Fraction
+import json
 from pathlib import Path
+import random
 
-ROOT = Path(__file__).resolve().parents[2]
-PROMPTS = ROOT / "01_baseline/prompts"
-LABELS = ("valid", "obstacle_collision", "out_of_bounds", "invalid_action_token", "goal_not_reached")
-MOVES = ("up", "down", "left", "right")
-ERROR_SETS = ("single_error", "double_error")
-SPLIT_ROLES = {"dev": "model_selection", "single_error": "test", "double_error": "validation"}
-SOURCES = {
-    "dev": ROOT / "data/derived/dev.jsonl",
-    **{s: ROOT / "04_evaluation/data" / (s + "_200.jsonl") for s in ERROR_SETS},
-}
-DATASET_REVISION = "d88f85b872560f9313ac4319cdd5fa86151c0780"
-REPLACEMENT = SOURCES["single_error"].with_name("illegal_word_replacement_20261126.json")
-METRIC = "exact_line_by_gold_supported_type_v1"
+
+from ..workflow import io as workflow_io
+ROOT = workflow_io.ROOT
+LABELS = workflow_io.LABELS
 SEED = 42
 UPDATES = 125
 MODELS = {
@@ -39,51 +28,12 @@ MODELS = {
 }
 
 
-def read(path):
-    return json.loads(path.read_bytes())
-
-
-def rows_at(path):
-    with path.open(encoding="utf-8") as stream:
-        return [json.loads(line) for line in stream if line.strip()]
-
-
-def digest(path):
-    with path.open("rb") as f:
-        return hashlib.file_digest(f, "sha256").hexdigest()
-
-
-def put(path, value, lines=False):
-    path.parent.mkdir(exist_ok=True, parents=True)
-    tmp = path.with_name(path.name + ".pending")
-    with tmp.open("w", encoding="utf-8", newline="\n") as f:
-        if lines:
-            for row in value:
-                f.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
-        else:
-            json.dump(value, f, ensure_ascii=False, indent=2)
-            f.write("\n")
-    tmp.replace(path)
-
-
-def templates():
-    return {t: (PROMPTS / (t + ".txt")).read_text(encoding="utf-8").rstrip("\r\n") for t in "GCV"}
-
-
-def point(x):
-    return f"({x[0]},{x[1]})"
-
-
-def gold_rows(split):
-    return [r for r in rows_at(SOURCES[split]) if r.get("task", "verification") == "verification"]
-
-
 def prepare(out):
     """Install the frozen selection inputs from the original experiment."""
     import shutil
-    source = ROOT / "01_baseline/model_selection/data"
+    source = ROOT / "05_experiments/model_selection/data"
     shutil.copytree(source, out, dirs_exist_ok=True)
-    return read(out / "protocol.json")
+    return workflow_io.read(out / "protocol.json")
 
 
 def schedule(rows):

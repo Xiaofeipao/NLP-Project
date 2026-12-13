@@ -1,10 +1,11 @@
-"""Full-parameter uniform G/C/V baseline. Train only on the registered prompt/target file."""
+"""Full-parameter uniform G/C/V workflow_io. Train only on the registered prompt/target file."""
 
 import argparse
 from collections import Counter
 import hashlib
 import json
 import os
+import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import time
@@ -12,20 +13,66 @@ import time
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 import torch
+from torch.nn import functional as F
 
-from .model import Network
-from .protocol import LABELS, MODELS, ROOT, SEED, UPDATES, digest, put, read, rows_at, schedule
+from ..workflow.model import Network
+from .recipe import LABELS, MODELS, ROOT, SEED, UPDATES, workflow_io, schedule
+
+
+class TrainingNetwork(Network):
+    def loss(self, inputs, choices, classes):
+        logits, targets = self.logits(inputs, choices)
+        counts = [len(c) for c in choices]
+        seq, nseq, ver, gold = [], [], [], []
+        offset = 0
+        for n, cls in zip(counts, classes, strict=True):
+            if cls is None:
+                seq.extend(range(offset, offset + n))
+                nseq.append(n)
+            else:
+                assert n == 1
+                ver.append(offset)
+                gold.append(cls)
+            offset += n
+        sequence_loss = verdict_loss = iter(())
+        if seq:
+            lp = -F.cross_entropy(logits[seq].float().transpose(1, 2), targets[seq], reduction="none").sum(
+                dim=1
+            )
+            sequence_loss = iter([-part.logsumexp(0) for part in lp.split(nseq)])
+        if ver:
+            scores = logits[ver, 0][:, self.label_ids].float()
+            verdict_loss = iter(F.cross_entropy(scores, targets.new_tensor(gold), reduction="none").unbind())
+        return torch.stack([next(sequence_loss) if cls is None else next(verdict_loss) for cls in classes])
+
+    def save(self, base, folder):
+        self.model.save_pretrained(folder)
+        if self.model.config.model_type == "t5":
+            config = workflow_io.read(folder / "config.json")
+            config.update(tie_word_embeddings=False, scale_decoder_outputs=False)
+            workflow_io.write_json_artifact(folder / "config.json", config)
+        for name in (
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "special_tokens_map.json",
+            "spiece.model",
+            "merges.txt",
+            "vocab.json",
+            "added_tokens.json",
+        ):
+            if (base / name).exists():
+                shutil.copyfile(base / name, folder / name)
 
 
 def train(work, family, base):
-    freeze = read(work / "data/protocol.json")
+    freeze = workflow_io.read(work / "data/protocol.json")
     path = ROOT / "data/coordinate_gcv_review/train.jsonl"
     source = freeze["training_sources"]["full"]
     _, revision, base_hash, tok_hash = MODELS[family]
     if (
-        digest(path) != source
-        or digest(base / "model.safetensors") != base_hash
-        or digest(base / "tokenizer.json") != tok_hash
+        workflow_io.digest(path) != source
+        or workflow_io.digest(base / "model.safetensors") != base_hash
+        or workflow_io.digest(base / "tokenizer.json") != tok_hash
         or (base / "upstream_revision.txt").read_text().strip() != revision
     ):
         raise ValueError("Training inputs or pretrained weights changed")
@@ -33,14 +80,14 @@ def train(work, family, base):
         raise RuntimeError("The registered training recipe needs a BF16 CUDA GPU")
     out = work / "runs/expanded" / family
     out.mkdir(parents=True, exist_ok=True)
-    rows = rows_at(path)
+    rows = workflow_io.rows_at(path)
     assert len(rows) == 36800
     ids = work / "data/state_ids.json"
     if (
-        digest(ids) != freeze["states_sha256"]
+        workflow_io.digest(ids) != freeze["states_sha256"]
         or freeze["quota"]["unit"] != "source state"
         or len(set(r["case"] for r in rows)) != 4000
-        or set(read(ids)) != {r["case"] for r in rows}
+        or set(workflow_io.read(ids)) != {r["case"] for r in rows}
     ):
         raise ValueError("Training rows do not match the registered 4,000 source states")
     batches, weights, normalizer = schedule(rows)
@@ -55,13 +102,13 @@ def train(work, family, base):
     if [d.exists() for d in epochs] != [i < n for i in range(3)]:
         raise ValueError("Checkpoint gap")
     for i, d in enumerate(epochs[:n], 1):
-        receipt = read(d / "done.json")
-        if receipt["updates"] != i * UPDATES or digest(d / "model/model.safetensors") != receipt["weights"]:
+        receipt = workflow_io.read(d / "done.json")
+        if receipt["updates"] != i * UPDATES or workflow_io.digest(d / "model/model.safetensors") != receipt["weights"]:
             raise ValueError("Invalid resumable checkpoint")
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     torch.manual_seed(SEED)
-    net = Network(epochs[n - 1] / "model" if n else base)
+    net = TrainingNetwork(epochs[n - 1] / "model" if n else base)
     model = net.model
     assert all(p.requires_grad for p in model.parameters())
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
@@ -91,14 +138,14 @@ def train(work, family, base):
         device=torch.cuda.get_device_name(),
         torch=str(torch.__version__),
     )
-    if (out / "settings.json").exists() and read(out / "settings.json") != settings:
+    if (out / "settings.json").exists() and workflow_io.read(out / "settings.json") != settings:
         raise ValueError("Resume settings differ")
-    put(out / "settings.json", settings)
+    workflow_io.write_json_artifact(out / "settings.json", settings)
     opts, classes = [], []
     for row in rows:
         cls = LABELS.index(row["answers"][0]) if row["task"] == "V" else None
         classes.append(cls)
-        opts.append([(net.label_ids[cls],)] if cls is not None else [net.target(s) for s in row["answers"]])
+        opts.append([(net.label_ids[cls],)] if cls is not None else [net.encode_target(s) for s in row["answers"]])
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=0.01, fused=True)
     if 0 < n < 3:
         optimizer.load_state_dict(
@@ -144,7 +191,7 @@ def train(work, family, base):
                     epoch_elapsed_s=round(time.perf_counter() - start, 2),
                     peak_cuda_gib=round(torch.cuda.max_memory_allocated() / 2**30, 3),
                 )
-                put(out / "progress.json", progress)
+                workflow_io.write_json_artifact(out / "progress.json", progress)
                 print(json.dumps(dict(family=family, **progress)), flush=True)
         optimizer.zero_grad(set_to_none=True)
         with TemporaryDirectory(dir=out) as tmp:
@@ -156,12 +203,12 @@ def train(work, family, base):
             receipt = dict(
                 epoch=i + 1,
                 updates=(i + 1) * UPDATES,
-                weights=digest(stage / "model/model.safetensors"),
+                weights=workflow_io.digest(stage / "model/model.safetensors"),
                 gpu_wall_seconds=time.perf_counter() - start,
             )
-            put(stage / "done.json", receipt)
+            workflow_io.write_json_artifact(stage / "done.json", receipt)
             stage.rename(epochs[i])
-    put(out / "train_done.json", read(epochs[-1] / "done.json"))
+    workflow_io.write_json_artifact(out / "train_done.json", workflow_io.read(epochs[-1] / "done.json"))
 
 
 if __name__ == "__main__":
