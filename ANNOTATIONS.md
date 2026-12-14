@@ -1,23 +1,19 @@
-# 逐行代码注释说明
+# Code comments
 
-本分支基于 `code_revision` 的 `926f3237aff2a13af0b54b40fbdeb674122d050b` 提交。仓库中的 19 个 Python 源文件已逐行加入中文说明：对有实际语句的行尽量在前一行解释其作用；原有注释、空行、文档字符串内部和单独的括号结束行保留原样。
+This branch adds plain-English comments to the 19 Python source files. The comments explain the purpose of the model calls, route state, checks, and experiment steps. Obvious syntax, imports, blank lines, and closing brackets are left alone so the code stays readable.
 
-注释只描述代码，不改变执行逻辑。生成后对每个 Python 文件比较了注释前后的抽象语法树，并运行了 `python -m compileall -q .`。
+The comments do not change the program. Each edited Python file has the same abstract syntax tree as its version in the parent branch. The full source also passes Python compilation.
 
-## 各类文件
+## Files covered
 
-| 路径或类型 | 内容及处理方式 |
+| Files | What they do |
 | --- | --- |
-| `01_baseline/training/*.py` | 训练计划、损失、模型检查点验证与导出；已在源码中加入中文说明。 |
-| `01_baseline/workflow/*.py` | G/C/V 推理、路径生成、验证、修复和提示词 I/O；已在源码中加入中文说明。 |
-| `02_improvements/**/*.py` | 墙体提示、重复访问惩罚、终点检查与去环；已在源码中加入中文说明。 |
-| `03_combined_improvements/config.py` | 组合实验的开关配置；已在源码中加入中文说明。 |
-| `04_evaluation/*.py` | 检查点、候选路径、端到端路径与执行器对照评估；已在源码中加入中文说明。 |
-| `05_experiments/run.py` | 基线、六组消融、模型选择、执行器对照和重跑入口；已在源码中加入中文说明。 |
-| `ppnl/core.py` 与 `vendor/ppnl/executor-point-sg.py` | 网格执行、最短路径及原始执行器；已在源码中加入中文说明。 |
-| `*.json`、`*.jsonl`、`*.csv` | 机器读取的配置、冻结数据、词表和结果；格式不支持注释，保持字节内容不变。 |
-| `*.safetensors`、`*.model`、`*.pdf` | 模型权重、分词器资源及报告二进制文件；不能插入文本注释。 |
-| `*.txt` 中的模型提示词和合并词表 | 提示词与词表参与哈希或模型输入，改动会破坏复现，因此保持原文。 |
-| `*.md`、`*.tex`、`*.sty` | 项目与报告文档；它们不属于 Python 执行代码，原文已有内容说明。 |
+| `01_baseline/training/*.py` | Define the training recipe, losses, and checkpoint checks. |
+| `01_baseline/workflow/*.py` | Run G/C/V, generate routes, find errors, and repair routes. |
+| `02_improvements/**/*.py` | Apply the wall prompt, revisit cost, goal check, and loop removal. |
+| `03_combined_improvements/config.py` | Select the combinations used in the report. |
+| `04_evaluation/*.py` | Score checkpoints, routes, and the executor-feedback control. |
+| `05_experiments/run.py` | Run the baseline, ablations, model selection, and paired control. |
+| `ppnl/core.py`, `vendor/ppnl/executor-point-sg.py` | Execute paths and calculate grid metrics. |
 
-完整实验入口及运行方法见 [`05_experiments/README.md`](05_experiments/README.md)。
+JSON, JSONL, CSV, model weights, PDFs, prompt text, and tokenizer files keep their original bytes. Adding comments inside those files would break their format, change a frozen model input, or invalidate a hash. See [`05_experiments/README.md`](05_experiments/README.md) for run commands.

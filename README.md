@@ -1,6 +1,6 @@
 # Language-model planning on 6×6 grids
 
-中文逐行代码说明见 [ANNOTATIONS.md](ANNOTATIONS.md)；Python 源文件中的注释解释各步骤，原始数据、模型权重和冻结提示词保留原文。
+Plain-English source comments are described in [ANNOTATIONS.md](ANNOTATIONS.md). Frozen data, model weights, and prompts keep their original bytes.
 
 This project tests whether verification and repair improve a fine-tuned planner. G ranks the next action, C predicts its landing cell and V classifies the landing cell. During repair the planner keeps the accepted prefix and proposes a new suffix.
 
