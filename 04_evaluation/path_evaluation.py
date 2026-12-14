@@ -29,6 +29,7 @@ def evaluate_end_to_end(output_root, arms, *, loop_metrics=True):
     count = common.CASE_COUNT
     split = common.CASES_PER_SPLIT
     for arm, soft, gate in arms:
+        score_loop_removal = loop_metrics and arm in ("plain", "wall_both")
         arm_prompts = dict(prompts, V=wall) if arm == "wall_both" else prompts
         results = common.repair_cases(
             cases + generated, arm_prompts, network.predict, soft_revisit=soft, endpoint=gate, cache=cache
@@ -41,7 +42,7 @@ def evaluate_end_to_end(output_root, arms, *, loop_metrics=True):
                 path = result["repaired_path"]
                 shortest_length = len(shortest_path(grid))
                 optimal += len(path.split()) == shortest_length
-                if loop_metrics:
+                if score_loop_removal:
                     erased = erase(grid, path)
                     assert execute(grid, erased).valid
                     result["erased"] = erased
@@ -56,9 +57,9 @@ def evaluate_end_to_end(output_root, arms, *, loop_metrics=True):
             double=sum(result["success"] for result in results[split:count]),
             end=sum(result["success"] for result in results[count:]),
             optimal=optimal,
-            erased_optimal=erased_optimal,
-            shortened=shortened,
         )
+        if score_loop_removal:
+            row.update(erased_optimal=erased_optimal, shortened=shortened)
         metrics.append(row)
         common.workflow_io.write_json_artifact(out / "metrics.json", metrics)
         print(row, flush=True)

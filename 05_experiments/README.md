@@ -11,6 +11,10 @@ Run these commands from the repository root after installing the CUDA dependenci
 
 [run.py](run.py) exposes these experiments as functions and provides their shared command-line entry. The baseline and ablations reuse both [report evaluators](../04_evaluation/path_evaluation.py). The model comparison and paired control reuse [checkpoint_evaluation.py](../04_evaluation/checkpoint_evaluation.py) for prediction, scoring and receipts. [executor_adapter.py](../04_evaluation/executor_adapter.py) adapts the upstream executor for the paired comparison. The paired results are checked against [the recorded counts](executor_control_reference.json) from [Hope's published metrics](https://github.com/Xiaofeipao/NLP-Project/blob/80d9ad9d3ff4923827f7af2e078b261beb01069d/artifacts/part1_baseline/project_metrics.json).
 
+## Selected methods in the report
+
+The report compares five methods for supplied-candidate repair: baseline, verifier prompt, soft revisit penalty, final goal check, and the combination of those three improvements. End-to-end evaluation adds loop removal as a standalone method and applies it to the final successful paths of the combined method. The six published rows are in [results.csv](../04_evaluation/results.csv).
+
 ## Train and compare both models
 
 ```shell
