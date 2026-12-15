@@ -18,32 +18,32 @@ class OfficialOracle:
     Upstream silently ignores unknown tokens. Strict action vocabulary validation is
     an explicit project extension, applied before calling upstream on legal tokens.
     """
+    # Load the upstream executor without running its command-line code on import.
+    # Keep its source hash so this control can identify the exact executor used.
     def __init__(self, path):
         source = Path(path).read_text(encoding="utf-8")
         self.sha256 = hashlib.sha256(source.encode()).hexdigest()
         tree = ast.parse(source)
         functions = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "is_goal"]
         if len(functions) != 1:
-            # Report this problem instead of continuing with bad data.
             raise ValueError("Official source must contain exactly one is_goal function")
         namespace = {}
         exec(compile(ast.Module(body=functions, type_ignores=[]), str(path), "exec"), namespace)
         self.is_goal = namespace["is_goal"]
 
     # Check a route against the grid rules.
+    # Compare the upstream executor with the local grid rules on ordinary action tokens.
+    # Use the local strict token check for unknown words, which the upstream code silently ignores.
     def check(self, grid, plan):
         verdict = execute(grid, plan)
         if all(t in ACTIONS for t in plan.split()):
             result = self.is_goal(grid.world(), grid.start, plan, grid.rows, grid.cols)
             if (result == 1) != verdict.valid:
-                # Report this problem instead of continuing with bad data.
                 raise AssertionError(f"Upstream/local disagreement: {plan!r}")
             if (result == 2) != (verdict.reason == "obstacle_collision"):
-                # Report this problem instead of continuing with bad data.
                 raise AssertionError("Upstream collision disagreement")
         else:
             # Official no-op token behavior cannot supply the required token label.
-            # Stop early if this assumption does not hold.
             assert verdict.reason in REASONS
         return verdict
 
@@ -52,18 +52,21 @@ class OfficialOracle:
 class ExecutorFeedback:
     """Only invoked by the explicitly named oracle-feedback pipeline."""
 
+    # Keep the verified executor and count how often the repair policy asks for feedback.
+    # The timing is recorded separately from model inference time.
     def __init__(self, oracle):
         self.oracle = oracle
         self.seconds = 0.0
         self.calls = 0
 
     # Supply executor feedback for one proposed move.
+    # Replay the accepted prefix plus one proposed action through the real executor.
+    # Return that move's position and verdict in the shape expected by the repair policy.
     def __call__(self, grid, prefix, before, action):
         start = time.perf_counter()
         # Turn the stored map into a grid object for exact checks.
         result = self.oracle.check(Grid.from_dict(grid), " ".join([*prefix, action]))
         step = result.trace[len(prefix)]
-        # Stop early if this assumption does not hold.
         assert workflow_io.point(step["from"]) == before and step["action"] == action
         cell = "no_coordinate" if result.reason == "invalid_action_token" else workflow_io.point(step["to"])
         self.seconds += time.perf_counter() - start

@@ -24,14 +24,14 @@ class Grid:
     # Reject grids with invalid size, positions, or blocked endpoints.
     def __post_init__(self):
         if self.rows <= 0 or self.cols <= 0:
-            # Report this problem instead of continuing with bad data.
+            # Reject a malformed grid before scoring any route on it.
             raise ValueError("Grid dimensions must be positive")
         points = (*self.obstacles, self.start, self.goal)
         if any(not self.inside(p) for p in points):
-            # Report this problem instead of continuing with bad data.
+            # Reject a malformed grid before scoring any route on it.
             raise ValueError("Coordinates outside grid")
         if self.start == self.goal or self.start in self.obstacles or self.goal in self.obstacles:
-            # Report this problem instead of continuing with bad data.
+            # Reject a malformed grid before scoring any route on it.
             raise ValueError("Start and goal must be distinct free cells")
 
     # Check whether a position lies inside the grid.
@@ -40,6 +40,8 @@ class Grid:
 
     @property
     # Identify an obstacle layout without using its start or goal.
+    # Hash only grid size and obstacles, leaving start and goal out.
+    # This groups cases that share the same obstacle layout.
     def layout_id(self):
         # Deliberately excludes start/goal: all paths on one obstacle layout stay together.
         value = [self.rows, self.cols, sorted(set(self.obstacles))]
@@ -56,17 +58,17 @@ class Grid:
 
     @classmethod
     # Read a grid from the original executor's format.
+    # Read the upstream numeric map format and find its start, goal, and obstacles.
+    # Reject malformed maps before any route is scored.
     def from_world(cls, world):
         if not world or not world[0] or any(len(row) != len(world[0]) for row in world):
-            # Report this problem instead of continuing with bad data.
             raise ValueError("Expected a rectangular world")
         if any(v not in (0, 1, 2, 3) for row in world for v in row):
-            # Report this problem instead of continuing with bad data.
+            # Reject a malformed grid before scoring any route on it.
             raise ValueError("Unknown world cell")
         find = lambda value: [(r, c) for r, row in enumerate(world) for c, v in enumerate(row) if v == value]
         starts, goals = find(2), find(3)
         if len(starts) != 1 or len(goals) != 1:
-            # Report this problem instead of continuing with bad data.
             raise ValueError("Only one start and one goal are supported")
         return cls(len(world), len(world[0]), tuple(find(1)), starts[0], goals[0])
 
@@ -98,6 +100,8 @@ class Verdict:
 
 
 # Run a route under the actual grid rules.
+# Apply each action to the real grid, stopping at the first invalid move.
+# The returned trace and verdict are ground truth for success and repair scoring.
 def execute(grid: Grid, plan: str) -> Verdict:
     """One-based failure indices; unfinished plan fails at len(actions)+1 (EOS)."""
     pos, trace = grid.start, []
@@ -130,6 +134,8 @@ def execute(grid: Grid, plan: str) -> Verdict:
 
 
 # Find a shortest valid route with breadth-first search.
+# Search free cells from the start until reaching the goal.
+# The route length is the exact reference for the optimality metric.
 def shortest_path(grid: Grid) -> list[str] | None:
     queue, seen = deque([(grid.start, [])]), {grid.start}
     while queue:

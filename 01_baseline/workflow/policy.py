@@ -18,6 +18,8 @@ LIMIT = 36
 
 
 # Turn a grid into the fields used by the model prompts.
+# Use the map's start, goal, and sorted walls to fill the model prompts.
+# Sorting walls makes the same map produce the same prompt text.
 def initial_prompt_fields(grid):
     # Pass the start, goal, and walls to the model prompts.
     return dict(
@@ -28,6 +30,8 @@ def initial_prompt_fields(grid):
 
 
 # Ask G for moves and C for positions to make a first draft.
+# Start with the map alone and build a draft one move at a time.
+# Stop on a predicted goal, an unusable C answer, or the move limit; this draft is not yet executor-verified.
 def generate(case, prompts, limit=LIMIT):
     """Figure 2: use G then C to draft a route from a map."""
     state, moves, trace = initial_prompt_fields(case["grid"]), [], []
@@ -62,6 +66,8 @@ def generate(case, prompts, limit=LIMIT):
 
 
 # Check one move with C and V, or with the executor control.
+# In the normal path, C predicts the landing cell and V judges it.
+# The optional feedback callback substitutes the real executor only in the control experiment.
 def _check_step(case, prompts, state, prefix, action, feedback):
     """Check one attempted move in the current state."""
     current = state["current"]
@@ -104,7 +110,7 @@ class VerifiedPrefix:
 
 # Apply the selected rule for deciding when a route is finished.
 def _accept_arrival(arrived, state, endpoint):
-    # Apply the extra endpoint check when requested.
+    # With this option off, keep the baseline's decision from V alone.
     if not endpoint:
         return arrived
     check = import_module("02_improvements.03_final_goal_check.delivery").accept_delivery
@@ -112,6 +118,8 @@ def _accept_arrival(arrived, state, endpoint):
 
 
 # Find the first bad move and keep the valid prefix.
+# Read the supplied route from left to right and stop at its first bad move.
+# Return the accepted prefix, current cell, diagnosis, and rejected move for repair.
 def verify(case, prompts, *, endpoint=False, feedback=None):
     """Figure 2: check the candidate and keep the prefix before its first error."""
     state = initial_prompt_fields(case["grid"])
@@ -148,6 +156,8 @@ def verify(case, prompts, *, endpoint=False, feedback=None):
 
 
 # Continue from that prefix until the route is accepted or the budget runs out.
+# Keep the prefix found by verification and ask G for replacement moves.
+# C and V check each new move; optional visit and endpoint rules change ranking and delivery only.
 def repair(case, prompts, limit=LIMIT, *, endpoint=False, soft_revisit=False, feedback=None):
     """Figure 2: verify the candidate, then use G, C and V to extend its prefix."""
     checked = yield from verify(case, prompts, endpoint=endpoint, feedback=feedback)
@@ -189,6 +199,7 @@ def repair(case, prompts, limit=LIMIT, *, endpoint=False, soft_revisit=False, fe
     for _ in range(limit):
         # Ask G which move it prefers here, then wait for its ranking.
         ranked = yield "G", prompts["G"].format(**state)
+        # Remove moves already rejected at this cell, but keep G's remaining order.
         candidates = [action for action in ranked if action not in rejected[state["current"]]]
         action = next(iter(candidates), None)
         # Apply the visit penalty only when that option is enabled.
@@ -197,7 +208,9 @@ def repair(case, prompts, limit=LIMIT, *, endpoint=False, soft_revisit=False, fe
             for rank, candidate in enumerate(candidates):
                 # Ask C where this move would land before updating the route.
                 destination = yield "C", prompts["C"].format(current=state["current"], action=candidate)
+                # Combine G's remaining rank with visits to C's predicted landing cell.
                 costs.append(revisit_cost(rank, visits[destination]))
+            # Choose the lowest-cost move; a tie keeps G's earlier choice.
             action = candidates[min(range(len(costs)), key=costs.__getitem__)]
         # Stop when no untried direction remains here.
         if action is None:
@@ -235,6 +248,8 @@ episode = repair
 
 
 # Batch matching model requests and reuse cached answers.
+# Advance many route generators together and batch identical G, C, or V requests.
+# Cache each answer, then send it back to the generator that asked for it.
 def run_model_requests(engines, predict, cache=None):
     """Batch requests in the original model/task order."""
     # Remember model answers so identical requests need no second run.
@@ -257,9 +272,11 @@ def run_model_requests(engines, predict, cache=None):
     while waiting:
         unique = dict.fromkeys(waiting.values())
         for task in ("G", "C", "V"):
+            # Send only uncached prompts of this task to the model.
             missing = [k for k in unique if k[0] == task and k not in cache]
             if missing:
                 answers = predict(task, [text for _, text in missing])
+                # Match each model answer to its request before resuming routes.
                 cache.update(zip(missing, answers, strict=True))
         for i, key in list(waiting.items()):
             advance(i, cache[key])

@@ -13,6 +13,8 @@ from .io import LABELS, MOVES
 
 
 # Pad variable-length token sequences into a batch.
+# Make all token sequences in a batch the same length.
+# The fill value marks positions that should not contribute real tokens.
 def padded(rows, fill, device):
     width = max(map(len, rows))
     return torch.tensor([list(r) + [fill] * (width - len(r)) for r in rows], device=device)
@@ -20,6 +22,8 @@ def padded(rows, fill, device):
 
 # Keep the Network data and its related operations together.
 class Network:
+    # Load the frozen model and tokenizer from one checkpoint directory.
+    # Prepare the label and move token IDs used by G, C, and V predictions.
     def __init__(self, folder, device="cuda"):
         folder = Path(folder)
         self.model = AutoModelForSeq2SeqLM.from_pretrained(
@@ -32,43 +36,44 @@ class Network:
         config = self.model.config
         self.pad, self.eos = config.pad_token_id, config.eos_token_id
         if config.model_type not in ("bart", "t5"):
-            # Report this problem instead of continuing with bad data.
             raise ValueError(config.model_type)
         self.bos = config.bos_token_id if config.model_type == "bart" else None
         first = self.model.generation_config.decoder_start_token_id
         self.prefix = (first,) + ((self.bos,) if self.bos is not None else ())
         if config.model_type == "t5":
-            # Stop early if this assumption does not hold.
             assert not getattr(config, "scale_decoder_outputs", False)
-            # Stop early if this assumption does not hold.
             assert self.model.lm_head.weight is not self.model.shared.weight
         self.label_ids = [self.encode_target(x)[0] for x in LABELS]
         if len(set(self.label_ids)) != len(LABELS):
-            # Report this problem instead of continuing with bad data.
             raise ValueError("Verifier labels share a first content token")
         self.moves = [self.encode_target(a) for a in MOVES]
 
     @lru_cache(maxsize=512)
     # Encode an expected answer as model tokens.
+    # Turn an expected output string into tokens, including its end token.
+    # The check rejects strings that would not round-trip through this tokenizer.
     def encode_target(self, text):
         ids = self.tok.encode(text).ids
-        # Stop early if this assumption does not hold.
+        # Keep predictions aligned with the cases they came from.
         assert ids[-1] == self.eos and self.tok.decode(ids) == text
         if self.bos is not None:
-            # Stop early if this assumption does not hold.
+            # Keep predictions aligned with the cases they came from.
             assert ids[0] == self.bos
             ids = ids[1:]
         return tuple(ids)
 
     # Encode input prompts for a model batch.
+    # Tokenize the prompts and pad them into a model batch.
+    # The returned tensors are ready for the selected device.
     def encode(self, texts):
         rows = [r.ids for r in self.tok.encode_batch(texts)]
         if any(len(r) > 512 or r[-1] != self.eos for r in rows):
-            # Report this problem instead of continuing with bad data.
             raise ValueError("Malformed or oversized prompt")
         return rows
 
     # Get the model scores used to train on the target answers.
+    # Run teacher-forced decoding on candidate answers.
+    # Training uses these token scores to calculate sequence and verdict losses.
     def logits(self, inputs, choices):
         source = padded(inputs, self.pad, self.device)
         mask = source.ne(self.pad).long()
@@ -94,11 +99,13 @@ class Network:
 
     @torch.inference_mode()
     # Run the model for a G, C, or V request.
+    # For G, rank the four possible moves; for C, generate a coordinate; for V, choose a verdict label.
+    # Keep outputs in the same order as the input prompts so the batch runner can match them back to cases.
     def predict(self, task, texts):
         result = []
         for offset in range(0, len(texts), 8):
             group = self.encode(texts[offset : offset + 8])
-            # Open this resource for the block and close it afterward.
+            # Run the forward pass in BF16 to match the GPU training setup.
             with torch.autocast(self.device.type, dtype=torch.bfloat16, enabled=self.device.type == "cuda"):
                 if task == "C":
                     ids = padded(group, self.pad, self.device)
@@ -116,7 +123,6 @@ class Network:
                         use_cache=True,
                     )
                     for row in raw.tolist():
-                        # Stop early if this assumption does not hold.
                         assert tuple(row[: len(self.prefix)]) == self.prefix
                         seq = row[len(self.prefix) :]
                         result.append(self.tok.decode(seq[: seq.index(self.eos)] if self.eos in seq else seq))
@@ -125,7 +131,6 @@ class Network:
                     logits, _ = self.logits(group, [[(self.label_ids[0],)]] * len(group))
                     scores = logits[:, 0, self.label_ids].float()
                     if not torch.isfinite(scores).all():
-                        # Report this problem instead of continuing with bad data.
                         raise ValueError("Nonfinite verifier scores")
                     result.extend(LABELS[i] for i in scores.argmax(1).tolist())
                 # Try this alternative only if the earlier case did not apply.
@@ -133,7 +138,6 @@ class Network:
                     logits, tgt = self.logits(group, [self.moves] * len(group))
                     scores = -F.cross_entropy(logits.float().transpose(1, 2), tgt, reduction="none").sum(1)
                     if not torch.isfinite(scores).all():
-                        # Report this problem instead of continuing with bad data.
                         raise ValueError("Nonfinite generator scores")
                     result.extend(
                         [MOVES[i] for i in ranks]
@@ -142,6 +146,5 @@ class Network:
                         .tolist()
                     )
                 else:
-                    # Report this problem instead of continuing with bad data.
                     raise ValueError(task)
         return result

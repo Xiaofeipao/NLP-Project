@@ -28,6 +28,8 @@ def _run_evaluations(output, arms, *, loop_metrics=True):
 
 
 # Run just the frozen baseline.
+# Run only the unmodified repair policy on the frozen Flan checkpoint.
+# Check its row against the reference table without running the other methods.
 def run_baseline():
     common = import_module("04_evaluation.common")
     output = ROOT / "outputs/baseline_only"
@@ -39,6 +41,8 @@ def run_baseline():
 
 
 # Run the six reported methods and check their numbers.
+# Run the baseline, four individual changes, and the combined method.
+# Use the same frozen cases and checkpoint, then check all six published rows.
 def run_ablations():
     common = import_module("04_evaluation.common")
     wall_only = import_module("02_improvements.01_prompt_engineering.run")
@@ -65,6 +69,8 @@ def run_ablations():
 
 
 # Compare Flan-T5-base with BART-base on development data.
+# Score both bundled model families on development data.
+# Check their weight hashes and confirm that the recorded winner is still selected.
 def compare_backbones(work):
     prepare = import_module("01_baseline.training.recipe").prepare
 
@@ -78,7 +84,7 @@ def compare_backbones(work):
     models = {}
     for family, checkpoint in checkpoints.items():
         weights = workflow_io.digest(checkpoint / "model.safetensors")
-        # Stop early if this assumption does not hold.
+        # Confirm that the checkpoint still matches its recorded hash.
         assert weights == expected["scores"][family]["weights"]
         # Keep this model and its verified weight hash for comparison.
         models[family] = checkpoint, weights
@@ -86,11 +92,12 @@ def compare_backbones(work):
     chosen = winner(scores)
     # Show progress so the run can be checked while it is working.
     print(scores, chosen)
-    # Stop early if this assumption does not hold.
     assert chosen == expected["primary_model"]
 
 
 # Compare model feedback with executor feedback on the same drafts.
+# Compare direct drafts, model-feedback repair, and executor-feedback repair on the same cases.
+# The executor control changes feedback, while G still proposes replacement actions.
 def compare_executor_feedback(work):
     import torch
 
@@ -102,15 +109,13 @@ def compare_executor_feedback(work):
     checkpoint = ROOT / "01_baseline/checkpoint"
     weights = workflow_io.digest(checkpoint / "model.safetensors")
     if selection["primary_model"] != family or selection["scores"][family]["weights"] != weights:
-        # Report this problem instead of continuing with bad data.
+        # Reject a missing, incomplete, or mismatched model checkpoint.
         raise ValueError("The paired comparison requires the frozen, selected Flan checkpoint")
 
     prepare(work / "data")
     selected = work / "selection.json"
     if selected.exists() and workflow_io.read(selected) != selection:
-        # Report this problem instead of continuing with bad data.
         raise ValueError(f"A different selection exists in {work}")
-    # Save this result as a JSON file for review or later comparison.
     workflow_io.write_json_artifact(selected, selection)
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
@@ -133,18 +138,18 @@ def compare_executor_feedback(work):
     }
     size = sum(score["pipeline"]["direct"]["n"] for score in scores.values())
     output = work / "summary.json"
-    # Save this result as a JSON file for review or later comparison.
     workflow_io.write_json_artifact(output, dict(n=size, counts=totals, splits=counts))
     # Show progress so the run can be checked while it is working.
     print(json.dumps(dict(n=size, **totals), indent=2))
     expected = workflow_io.read(Path(__file__).with_name("executor_control_reference.json"))
     if counts != expected:
-        # Report this problem instead of continuing with bad data.
         raise SystemExit(f"Paired comparison differs from the recorded Hope results. See {output}.")
     # Show progress so the run can be checked while it is working.
     print("Verified the paired executor-feedback comparison.")
 
 
+# Average direct planning, structured verification, and candidate repair scores.
+# This is the fixed rule used to select a model before held-out evaluation.
 def development(metrics):
     f1 = metrics["verification"]["structured_macro_f1"]
     repair = metrics["candidate_repair"]["success"]
@@ -153,6 +158,8 @@ def development(metrics):
 
 
 # Choose the model with the best development score.
+# Choose the highest development score with stable tie breakers.
+# Held-out test results do not take part in this choice.
 def winner(scores):
     return max(
         scores,
@@ -166,13 +173,14 @@ def winner(scores):
 
 
 # Train both model families and compare their results.
+# Train or resume both model families under the 4,000-source-state protocol.
+# Export verified checkpoints before development selection and held-out scoring.
 def train_and_compare(work, bases, history=None):
     checkpoints = import_module("01_baseline.training.checkpoints")
     models_config = import_module("01_baseline.training.recipe").MODELS
 
     frozen = workflow_io.read(work / "data/protocol.json")
     if frozen["quota"]["unit"] != "source state" or frozen["quota"]["states"] != 4000:
-        # Report this problem instead of continuing with bad data.
         raise ValueError("Part 1 uses the instructor-approved 4,000-state protocol")
     models = {f: checkpoints.get_checkpoint(work, bases, f, history, frozen) for f in models_config}
     checkpoints.export_models(work, models)
@@ -220,15 +228,12 @@ def compare_and_test(work, models, frozen):
     )
     path = work / "selection.json"
     if path.exists() and workflow_io.read(path) != decision:
-        # Report this problem instead of continuing with bad data.
         raise ValueError("A different formal selection already exists in this directory")
-    # Save this result as a JSON file for review or later comparison.
     workflow_io.write_json_artifact(path, decision)
     # Show progress so the run can be checked while it is working.
     print(json.dumps(decision), flush=True)
     folder, weights = models[primary]
     assess(work, folder, weights, primary, [(split, True) for split in ("double_error", "single_error")])
-    # Save this result as a JSON file for review or later comparison.
     workflow_io.write_json_artifact(
         work / "study_done.json",
         dict(
@@ -244,6 +249,8 @@ def compare_and_test(work, models, frozen):
 
 
 # Repeat a completed study and compare its saved files.
+# Repeat a finished study in a fresh temporary directory.
+# Compare saved predictions and score files byte-for-byte with the first run.
 def recheck(work):
     """Cold inference in an empty directory. Compare the actual prediction and score files."""
     import torch
@@ -259,11 +266,10 @@ def recheck(work):
         weights = workflow_io.digest(model / "model.safetensors")
         # Stop if the file no longer matches the frozen version.
         if workflow_io.digest(model / "tokenizer.json") != models_config[family][3]:
-            # Report this problem instead of continuing with bad data.
             raise ValueError("Tokenizer differs from the frozen model")
         # Keep this model and its verified weight hash for comparison.
         models[family] = model, weights
-    # Open this resource for the block and close it afterward.
+    # Stage files here until the full checkpoint or comparison is ready.
     with TemporaryDirectory(prefix="confirmation-", dir=work) as folder:
         fresh = Path(folder)
         # Create the output directory if it is missing.
@@ -293,10 +299,9 @@ def recheck(work):
         )
         if not same:
             shutil.copytree(fresh, work / (fresh.name + "-differences"))
-        # Save this result as a JSON file for review or later comparison.
+        # Save rerun_confirmation.json so the result can be checked or reused.
         workflow_io.write_json_artifact(work / "rerun_confirmation.json", report)
         if not same:
-            # Report this problem instead of continuing with bad data.
             raise ValueError("Independent run differs. Both sets of predictions have been preserved.")
         # Show progress so the run can be checked while it is working.
         print(
@@ -306,6 +311,8 @@ def recheck(work):
 
 
 # Read the command-line options and start the requested experiment.
+# Map each command-line subcommand to one experiment function.
+# This is the public entry point used by the README run commands.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(required=True)

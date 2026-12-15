@@ -39,9 +39,10 @@ def env_key(case):
 
 
 # Get model outputs for the requested task.
+# Generate the model outputs needed for direct planning, verification, and repair.
+# Use the same drafts for feedback comparisons so the methods face matching cases.
 def predictions(blind, predict, full, separate_generation_batch=False, *, feedback=None):
     if any(set(r) != {"id", "grid", "candidate"} for r in blind):
-        # Report this problem instead of continuing with bad data.
         raise ValueError("Model input files must contain only blind fields")
     ps, cache = workflow_io.templates(), {}
     start = time.perf_counter()
@@ -60,7 +61,7 @@ def predictions(blind, predict, full, separate_generation_batch=False, *, feedba
         ]
         self_fix = policy.run_model_requests([policy.repair(c, ps) for c in pending], predict, env_cache)
         for draft, repair in zip(generated, self_fix, strict=True):
-            # Stop early if this assumption does not hold.
+            # Keep predictions aligned with the cases they came from.
             assert draft["id"] == repair["id"]
             draft["self_repair"] = repair
         # Use the executor's answer for the control experiment when one is supplied.
@@ -69,7 +70,7 @@ def predictions(blind, predict, full, separate_generation_batch=False, *, feedba
                 [policy.repair(case, ps, feedback=feedback) for case in pending], predict, env_cache
             )
             for draft, repair in zip(generated, executor_repairs, strict=True):
-                # Stop early if this assumption does not hold.
+                # Keep predictions aligned with the cases they came from.
                 assert draft["id"] == repair["id"]
                 draft["executor_repair"] = repair
     runtime = dict(
@@ -94,6 +95,8 @@ def canonical_verdict(text):
 
 
 # Check whether the predicted first error matches the reference.
+# Compare a predicted diagnosis with the true first error and error type.
+# Return separate counts for detection and fully correct structured feedback.
 def structured_verification(gold, lines):
     """A type earns a true positive only for its complete canonical verdict, including the index."""
     support, predicted, matches = Counter(), Counter(), Counter()
@@ -127,10 +130,11 @@ def structured_verification(gold, lines):
 
 
 # Score predictions against the grid and reference labels.
+# Use the executor to judge whether generated or repaired routes truly reach the goal.
+# Keep feasibility, success, and shortest-path counts separate.
 def grade(official, gold, candidate, generated, full, *, executor_feedback=False):
     begin = time.perf_counter()
     if [r["id"] for r in gold] != [r["id"] for r in candidate]:
-        # Report this problem instead of continuing with bad data.
         raise ValueError("Gold ID order mismatch")
     records = {r["id"]: r for r in gold}
     lines = [policy.format_verdict(a["verification"]) for a in candidate]
@@ -163,7 +167,6 @@ def grade(official, gold, candidate, generated, full, *, executor_feedback=False
     for r, a, raw in zip(gold, candidate, lines, strict=True):
         # Turn the stored map into a grid object for exact checks.
         true = official.check(Grid.from_dict(r["grid"]), r["candidate"])
-        # Stop early if this assumption does not hold.
         assert true.label() == r["label"]
         result = canonical_verdict(raw)
         pred = "malformed" if result is None else ("valid" if result[0] else result[2])
@@ -230,15 +233,15 @@ def grade(official, gold, candidate, generated, full, *, executor_feedback=False
 
 
 # Run one evaluation split and save predictions and scores.
+# Run one frozen split, save its predictions, and compute its metrics.
+# Receipts and hashes let later runs detect changed inputs or outputs.
 def evaluate(net, work, split, family, model_hash, full=False, *, executor_feedback=False):
     if executor_feedback and not full:
-        # Report this problem instead of continuing with bad data.
         raise ValueError("Executor feedback requires end-to-end evaluation")
     freeze = workflow_io.read(work / "data/protocol.json")
     blind_path = work / "data" / (split + ".jsonl")
     source = SOURCES[split]
     if freeze["metric"] != METRIC:
-        # Report this problem instead of continuing with bad data.
         raise ValueError("Scoring protocol differs from the frozen specification")
     # Store the file hash in protocol_hash so changes can be detected.
     protocol_hash = workflow_io.digest(work / "data/protocol.json")
@@ -251,16 +254,14 @@ def evaluate(net, work, split, family, model_hash, full=False, *, executor_feedb
             or selection["primary_model"] != family
             or selection["scores"][family]["weights"] != model_hash
         ):
-            # Report this problem instead of continuing with bad data.
+            # Reject a missing, incomplete, or mismatched model checkpoint.
             raise ValueError("Only the checkpoint selected on development may open the test inputs")
         # Store the file hash in selection_hash so changes can be detected.
         selection_hash = workflow_io.digest(selection_path)
     # Stop if the file no longer matches the frozen version.
     if workflow_io.digest(blind_path) != freeze["inputs"][split] or workflow_io.digest(source) != freeze["source_splits"][split]:
-        # Report this problem instead of continuing with bad data.
         raise ValueError("Evaluation split changed")
     official = OfficialOracle(ROOT / "vendor/ppnl/executor-point-sg.py")
-    # Stop early if this assumption does not hold.
     assert official.sha256 == freeze["official_executor"]
     out = work / "scores" / family / split
     if (out / "done.json").exists():
@@ -273,7 +274,6 @@ def evaluate(net, work, split, family, model_hash, full=False, *, executor_feedb
             or old["inputs"] != workflow_io.digest(blind_path)
             or any(workflow_io.digest(out / name) != h for name, h in old["files"].items())
         ):
-            # Report this problem instead of continuing with bad data.
             raise ValueError("Evaluation receipt mismatch")
         recorded_control = old.get("executor_feedback", full and "executor_feedback_calls" in old)
         if recorded_control == executor_feedback:
@@ -284,19 +284,19 @@ def evaluate(net, work, split, family, model_hash, full=False, *, executor_feedb
         blind, net.predict, full, separate_generation_batch=split != "dev",
         feedback=ExecutorFeedback(official) if executor_feedback else None,
     )
-    # Save this result as a JSON file for review or later comparison.
+    # Save each case's prediction and verdict for later error analysis.
     workflow_io.write_json_artifact(out / "candidate_predictions.jsonl", candidate, True)
-    # Save this result as a JSON file for review or later comparison.
+    # Save each case's prediction and verdict for later error analysis.
     workflow_io.write_json_artifact(out / "generated_predictions.jsonl", generated, True)
     gold = gold_rows(split)
     metrics, details, env, elapsed = grade(
         official, gold, candidate, generated, full, executor_feedback=executor_feedback
     )
-    # Save this result as a JSON file for review or later comparison.
+    # Save each case's prediction and verdict for later error analysis.
     workflow_io.write_json_artifact(out / "candidate_scores.jsonl", details, True)
-    # Save this result as a JSON file for review or later comparison.
+    # Save each case's prediction and verdict for later error analysis.
     workflow_io.write_json_artifact(out / "generated_scores.jsonl", env, True)
-    # Save this result as a JSON file for review or later comparison.
+    # Save the measured counts used to build the final table.
     workflow_io.write_json_artifact(out / "metrics.json", metrics)
     files = [
         "metrics.json",
@@ -305,7 +305,6 @@ def evaluate(net, work, split, family, model_hash, full=False, *, executor_feedb
         "candidate_scores.jsonl",
         "generated_scores.jsonl",
     ]
-    # Save this result as a JSON file for review or later comparison.
     workflow_io.write_json_artifact(
         out / "done.json",
         dict(
@@ -346,6 +345,8 @@ def evaluate(net, work, split, family, model_hash, full=False, *, executor_feedb
 
 
 # Evaluate each requested split for one checkpoint.
+# Load a checkpoint once, evaluate the requested splits, and release GPU memory afterward.
+# This keeps the same model weights across all splits in a comparison.
 def assess(work, folder, weights, family, splits, *, executor_feedback=False):
     # Load the saved model for this run.
     net = Network(folder)

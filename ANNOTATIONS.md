@@ -1,6 +1,6 @@
 # Code comments
 
-This branch adds plain-English comments to the 19 Python source files. The comments explain the purpose of the model calls, route state, checks, and experiment steps. Obvious syntax, imports, blank lines, and closing brackets are left alone so the code stays readable.
+This branch adds plain-English comments to the 19 Python source files. Function notes describe inputs, decisions, and outputs; comments inside each workflow explain the model calls, route state, training losses, checks, and reported metrics. Obvious syntax, imports, blank lines, and closing brackets are left alone so the code stays readable.
 
 The comments do not change the program. Each edited Python file has the same abstract syntax tree as its version in the parent branch. The full source also passes Python compilation.
 

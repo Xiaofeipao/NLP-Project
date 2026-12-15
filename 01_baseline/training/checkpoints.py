@@ -13,6 +13,8 @@ LEGACY_WEIGHTS = "e862b3087a58d8e26be594a016571e51b3712589f54ed454ba72f57592e9c4
 
 
 # Copy verified checkpoints into the evaluation layout.
+# Put each chosen checkpoint where the evaluation code expects it.
+# Check the copied weights, tokenizer, and config so a stale or partial export cannot be scored.
 def export_models(work, models):
     """Install immutable, reloadable checkpoints at the paths used by the prediction CLI."""
     root = work / "models/expanded"
@@ -23,7 +25,7 @@ def export_models(work, models):
         dest = root / family
         # Build the file only if it is not already present.
         if not dest.exists():
-            # Open this resource for the block and close it afterward.
+            # Stage files here until the full checkpoint or comparison is ready.
             with TemporaryDirectory(dir=root) as tmp:
                 stage = Path(tmp) / "model"
                 # Create the output directory if it is missing.
@@ -38,7 +40,6 @@ def export_models(work, models):
                             shutil.copy2(item, stage / item.name)
                 # Stop if the file no longer matches the frozen version.
                 if workflow_io.digest(stage / "model.safetensors") != weights:
-                    # Report this problem instead of continuing with bad data.
                     raise ValueError("Checkpoint changed during export")
                 stage.rename(dest)
         if (
@@ -46,11 +47,12 @@ def export_models(work, models):
             or workflow_io.digest(dest / "tokenizer.json") != MODELS[family][3]
             or workflow_io.digest(dest / "config.json") != workflow_io.digest(source / "config.json")
         ):
-            # Report this problem instead of continuing with bad data.
             raise ValueError(f"Invalid exported model at {dest}")
 
 
 # Load a checkpoint and verify where it came from.
+# Reuse the archived Flan run only when its data and base model match the frozen record.
+# Otherwise train or resume the requested family, then verify its final update count and weight hash.
 def get_checkpoint(work, bases, family, history, protocol):
     legacy = history is not None and family == "flan_t5_base"
     if legacy:
@@ -64,7 +66,6 @@ def get_checkpoint(work, bases, family, history, protocol):
             or config["base_sha256"] != MODELS[family][2]
             or workflow_io.digest(history / "data/train.jsonl") != protocol["training_sources"]["full"]
         ):
-            # Report this problem instead of continuing with bad data.
             raise ValueError("The archived uniform checkpoint or its original corpus changed")
     else:
         root = work / "runs/expanded" / family
@@ -93,10 +94,9 @@ def get_checkpoint(work, bases, family, history, protocol):
             or config["training_sha256"] != protocol["training_sources"]["full"]
             or config["pretrained_sha256"] != MODELS[family][2]
         ):
-            # Report this problem instead of continuing with bad data.
             raise ValueError("The candidate was trained with a different corpus or base checkpoint")
     # Stop if the file no longer matches the frozen version.
     if receipt["updates"] != 375 or workflow_io.digest(folder / "model.safetensors") != weights:
-        # Report this problem instead of continuing with bad data.
+        # Reject a missing, incomplete, or mismatched model checkpoint.
         raise ValueError("Invalid third checkpoint")
     return folder, weights

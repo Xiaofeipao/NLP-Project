@@ -22,25 +22,29 @@ def read(path):
 
 
 # Read the non-empty JSONL rows in a file.
+# Read one JSON object per non-empty line.
+# This is how the fixed training and evaluation examples are loaded.
 def rows_at(path):
-    # Open this resource for the block and close it afterward.
+    # Close this file automatically after the block finishes.
     with path.open(encoding="utf-8") as stream:
         return [json.loads(line) for line in stream if line.strip()]
 
 
 # Compute a file hash so the run can detect changes.
 def digest(path):
-    # Open this resource for the block and close it afterward.
+    # Close this file automatically after the block finishes.
     with path.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
 # Write a JSON result safely through a temporary file.
+# Write to a temporary sibling file before replacing the final path.
+# A stopped run therefore does not leave a half-written result at the expected path.
 def write_json_artifact(path, value, lines=False):
     # Create the output directory if it is missing.
     path.parent.mkdir(exist_ok=True, parents=True)
     tmp = path.with_name(path.name + ".pending")
-    # Open this resource for the block and close it afterward.
+    # Close this file automatically after the block finishes.
     with tmp.open("w", encoding="utf-8", newline="\n") as f:
         if lines:
             for row in value:
@@ -52,6 +56,8 @@ def write_json_artifact(path, value, lines=False):
 
 
 # Load the fixed G, C, and V prompts.
+# Load the exact G, C, and V prompt text from disk.
+# Removing only trailing newlines keeps the prompt bytes used at inference stable.
 def templates():
     return {t: (PROMPTS / (t + ".txt")).read_text(encoding="utf-8").rstrip("\r\n") for t in "GCV"}
 

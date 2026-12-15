@@ -8,6 +8,8 @@ from . import common
 
 
 # Generate routes from maps and score the full planning pipeline.
+# Make one draft from each map, then apply each repair method to the same drafts.
+# Score true goal success and shortest paths with the grid executor, including optional loop removal.
 def evaluate_end_to_end(output_root, arms, *, loop_metrics=True):
     out = output_root
     cases, grids = common.load_cases()
@@ -24,8 +26,9 @@ def evaluate_end_to_end(output_root, arms, *, loop_metrics=True):
     drafts = common.policy.run_model_requests(
         [common.policy.generate(case, prompts) for case in environments], network.predict, cache
     )
+    # Attach each model draft to its original map so all methods repair the same input.
     generated = [dict(case, candidate=draft["plan"]) for case, draft in zip(environments, drafts, strict=True)]
-    # Save this result as a JSON file for review or later comparison.
+    # Save each case's prediction and verdict for later error analysis.
     common.workflow_io.write_json_artifact(out / common.BASELINE_NAME / "draft.jsonl", drafts, True)
 
     metrics = []
@@ -50,13 +53,12 @@ def evaluate_end_to_end(output_root, arms, *, loop_metrics=True):
                 optimal += len(path.split()) == shortest_length
                 if score_loop_removal:
                     erased = erase(grid, path)
-                    # Stop early if this assumption does not hold.
+                    # Keep predictions aligned with the cases they came from.
                     assert execute(grid, erased).valid
                     result["erased"] = erased
                     erased_optimal += len(erased.split()) == shortest_length
                     shortened += path != erased
 
-        # Save this result as a JSON file for review or later comparison.
         common.workflow_io.write_json_artifact(out / common.BASELINE_NAME / (arm + ".jsonl"), results, True)
         row = dict(
             model=common.BASELINE_NAME,
@@ -69,7 +71,7 @@ def evaluate_end_to_end(output_root, arms, *, loop_metrics=True):
         if score_loop_removal:
             row.update(erased_optimal=erased_optimal, shortened=shortened)
         metrics.append(row)
-        # Save this result as a JSON file for review or later comparison.
+        # Save the measured counts used to build the final table.
         common.workflow_io.write_json_artifact(out / "metrics.json", metrics)
         # Show progress so the run can be checked while it is working.
         print(row, flush=True)
@@ -83,6 +85,8 @@ def evaluate_end_to_end(output_root, arms, *, loop_metrics=True):
 
 
 # Score repairs of the provided one-error and two-error routes.
+# Apply each repair method separately to the frozen one-error and two-error routes.
+# Separate batches keep the two reported repair rates easy to audit.
 def evaluate_supplied_candidates(output_root, arms):
     out = output_root / "separate"
     cases, _ = common.load_cases()
@@ -102,7 +106,6 @@ def evaluate_supplied_candidates(output_root, arms):
                 common.repair_cases(batch, arm_prompts, network.predict, soft_revisit=soft, endpoint=gate)
             )
 
-        # Save this result as a JSON file for review or later comparison.
         common.workflow_io.write_json_artifact(out / common.BASELINE_NAME / (arm + ".jsonl"), results, True)
         row = dict(
             model=common.BASELINE_NAME,
@@ -111,7 +114,7 @@ def evaluate_supplied_candidates(output_root, arms):
             double=sum(result["success"] for result in results[split:]),
         )
         metrics.append(row)
-        # Save this result as a JSON file for review or later comparison.
+        # Save the measured counts used to build the final table.
         common.workflow_io.write_json_artifact(out / "metrics.json", metrics)
         # Show progress so the run can be checked while it is working.
         print(row, flush=True)

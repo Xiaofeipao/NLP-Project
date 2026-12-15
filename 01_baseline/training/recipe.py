@@ -30,6 +30,8 @@ MODELS = {
 
 
 # Prepare the frozen data and training settings.
+# Copy the registered input files into the work directory after checking their hashes.
+# This gives training and evaluation the same fixed cases on every run.
 def prepare(out):
     """Install the frozen selection inputs from the original experiment."""
     import shutil
@@ -39,6 +41,8 @@ def prepare(out):
 
 
 # Build the fixed training schedule.
+# Group the G, C, and V examples into the recorded update order.
+# The returned weights keep task and V-class contributions balanced during training.
 def schedule(rows):
     groups = {s: defaultdict(list) for s in ("C", "GV")}
     actions = {}
@@ -47,11 +51,9 @@ def schedule(rows):
         if r["task"] == "C":
             actions[r["id"][:-2]] = r["text"].splitlines()[1].removeprefix("Action: ")
     cases = sorted(groups["C"])
-    # Stop early if this assumption does not hold.
     assert set(cases) == set(groups["GV"]) and len(cases) >= UPDATES
     cells = Counter((r["answers"][0], actions[r["id"]]) for r in rows if r["task"] == "V")
     words = Counter(label for label, action in cells)
-    # Stop early if this assumption does not hold.
     assert set(words) == set(LABELS)
     weights = []
     for r in rows:

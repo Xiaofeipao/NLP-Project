@@ -4,6 +4,8 @@ import pandas as pd
 import sys
 
 # Check a route with the upstream grid executor.
+# Replay actions in the upstream grid executor and report goal, wall, or boundary outcomes.
+# This function is preserved as the original control used for paired comparisons.
 def is_goal(grid, pos, actions, nx, ny):
     acts = ['up', 'down', 'left', 'right']
 
@@ -35,6 +37,8 @@ def is_goal(grid, pos, actions, nx, ny):
         return 0
 
 # Search for a route with A-star.
+# Search the grid with a distance estimate to find a valid route.
+# The upstream helper provides a reference path for optimality checks.
 def a_star(grid, start, goal):
     actions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
 
@@ -69,6 +73,8 @@ def a_star(grid, start, goal):
     return 100
 
 # Compute each reachable cell's distance to the goal.
+# Measure how far the action sequence ends from the goal.
+# Return the distance only when the route can be evaluated under the upstream rules.
 def distance_from_goal(grid, pos, actions, nx, ny):
     goal = ()
     for i in range(len(grid)):
@@ -98,11 +104,15 @@ def distance_from_goal(grid, pos, actions, nx, ny):
     return a_star(grid, (pos[0], pos[1]), (goal[0], goal[1]))
 
 # Check whether a valid route is shortest.
+# Compare a valid route with the reference route length.
+# A route is optimal only when it reaches the goal with no extra moves.
 def is_optimal(grid, ground_truth, pos, actions, nx, ny):
 
     return is_goal(grid, pos, actions, nx, ny) == 1 and (len(actions.replace(' ', '')) <= len(ground_truth.replace(' ', '')))
 
 # Summarize route validity and length metrics.
+# Count the upstream executor's validity and optimality results over a dataset.
+# Keep these historical metrics separate from the new six-method table.
 def get_metrics(data, data_original, nb_obstacles=None):
 
     ans = 0
