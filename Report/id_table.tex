@@ -1,0 +1,12 @@
+\begin{table}[ht]\centering\small
+\caption{Same 200 ID cases after selection. All entries are percentages. Direct and supplied repair give feasibility / success / optimality. First step and structured F1 score the supplied route.}\label{id}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccrrr@{}}
+\toprule
+Model & Direct & Supplied repair & First step & Struct.\ F1 & End-to-end success\\
+\midrule
+Flan & 67.5 / \textbf{60.5} / 60.0 & 92.0 / \textbf{82.5} / 41.0 & 94.0 & 94.58 & \best{79.5}\\
+BART & 78.0 / 47.5 / 45.5 & 68.5 / 68.5 / 35.0 & 83.5 & 84.09 & 55.0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+BART delivered more legal drafts (156 vs.\ 135) but left 61 of them unfinished, compared with 14 for Flan. With model feedback, Flan solved 159 maps and BART solved 110. Among the same 200 supplied candidates, Flan repaired 46 that BART missed and missed 18 that BART repaired. The paired difference in end-to-end success was 63 Flan-only wins and 14 BART-only wins.
