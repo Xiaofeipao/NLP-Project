@@ -225,7 +225,7 @@
 | `05_experiments/model_selection/bart_base/tokenizer.json`、`05_experiments/model_selection/bart_base/merges.txt`、`05_experiments/model_selection/bart_base/vocab.json` | BART 分词规则与词表。 |
 | `data/coordinate_gcv_review/train.jsonl` | 36,800 条 G/C/V 训练问答，每行含状态 ID、任务、提示文本及可接受答案。 |
 | `data/derived/dev.jsonl` | 开发集带答案的源记录，供模型选择时评分。 |
-| `04_evaluation/data/single_error_200.jsonl`、`04_evaluation/data/double_error_200.jsonl` | 固定的单错与双错候选路线及真值、轨迹，各 200 条。 |
+| `04_evaluation/data/single_error_200.jsonl`、`04_evaluation/data/double_error_test_200.jsonl` | 固定的单错与双错候选路线及真值、轨迹，各 200 条。 |
 | `04_evaluation/data/hashes.json` | 上面两份评估数据的 SHA-256，防止数据被悄悄替换。 |
 | `04_evaluation/results.csv` | 论文六方法结果的固定对照表，代码会逐行核对。 |
 | `05_experiments/model_selection/data/dev.jsonl`、`05_experiments/model_selection/data/single_error.jsonl`、`05_experiments/model_selection/data/double_error.jsonl` | 模型选择流程的盲输入文件；源码中的金标准另读。 |
@@ -243,3 +243,5 @@
 从 `04_evaluation/data/single_error_200.jsonl` 找一行：先读 `grid` 和 `candidate`，用 `ppnl/core.py` 的 `execute` 在纸上按坐标走，确认 `label/step/reason`。再看 `policy.verify` 如何产生模型诊断及 `prefix`；看 `policy.repair` 如何重试方向。最后看 `common.repair_cases` 为什么只有交付状态且真实执行成功才给 `success=True`。有了这条线，再读模型评分、训练计划和各方法开关会容易很多。
 
 如果只是想改实验，请先明确改的是**提示词、模型权重、策略开关、测试数据还是评分规则**；它们分别在不同文件里，并且固定哈希可能会阻止混用。换 7×7 或更密集地图时，固定的 6×6 G/C/V 提示词及相应分布尤其要核对；不能仅凭新数据文件名判断模型已经理解新的边界。
+
+双错测试文件通过逻辑键 double_error 读取。评测按单错、双错顺序各加载 200 条，先核对原始文件哈希，再由执行器检查候选路径。结果表按该顺序分别统计两个测试集的修复成功率。

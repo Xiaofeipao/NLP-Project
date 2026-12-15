@@ -12,7 +12,11 @@ MOVES = ("up", "down", "left", "right")
 # Name the one-error and two-error test splits.
 ERROR_SETS = ("single_error", "double_error")
 SOURCES = {
-    **{s: ROOT / "04_evaluation/data" / (s + "_200.jsonl") for s in ERROR_SETS},
+    # Keep the logical split keys stable: hashes and result columns use these names.
+    # The double-error filename explicitly identifies its held-out test role.
+    # Iterating ERROR_SETS above loads the 200 single-error candidates first.
+    "single_error": ROOT / "04_evaluation/data/single_error_200.jsonl",
+    "double_error": ROOT / "04_evaluation/data/double_error_test_200.jsonl",
 }
 
 
