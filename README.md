@@ -2,6 +2,8 @@
 
 Plain-English source comments are described in [ANNOTATIONS.md](ANNOTATIONS.md). Frozen data, model weights, and prompts keep their original bytes.
 
+For a Chinese explanation of the full workflow and every file, read [CODE_WALKTHROUGH_ZH.md](CODE_WALKTHROUGH_ZH.md).
+
 This project tests whether verification and repair improve a fine-tuned planner. G ranks the next action, C predicts its landing cell and V classifies the landing cell. During repair the planner keeps the accepted prefix and proposes a new suffix.
 
 ## Model selection and methods
@@ -24,10 +26,10 @@ The report's metrics are recorded in [the reference table](04_evaluation/results
 
 ## Run the evaluation
 
-Clone the `code_revision` branch and fetch its checkpoint files with Git LFS.
+Clone the `codex/line-comments-code-revision` branch and fetch its checkpoint files with Git LFS.
 
 ```shell
-git clone --branch code_revision --single-branch https://github.com/Xiaofeipao/NLP-Project.git
+git clone --branch codex/line-comments-code-revision --single-branch https://github.com/Xiaofeipao/NLP-Project.git
 cd NLP-Project
 git lfs pull
 ```
