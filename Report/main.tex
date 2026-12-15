@@ -17,6 +17,19 @@ Consider a planner that ends one cell west of its goal. Every move can be legal,
 
 Two inputs expose different weaknesses. A supplied candidate can contain a useful prefix even when its first illegal move makes the rest unusable. The planner can save work by retaining that prefix, although it also inherits any detour already taken. In end-to-end planning, the first draft comes from the same model that later proposes repairs. A continuation from the same cell may therefore repeat the choice that caused the original failure. We first compare two backbones on development data. On the selected backbone, paired drafts isolate the change in feedback source, and fixed-checkpoint ablations test which repair decisions improve arrival and path length.
 
+\paragraph{Design under the project constraints.}
+The planner must generate moves, diagnose the first failure and its type, and repair the route. The project specifies a fixed seed and at most three passes per training subset, with a proposed team budget of 20 GPU-hours. We count 4,000 source states and derive action, coordinate and verification targets from each. Sharing one checkpoint allows us to change the repair policy at inference. BFS supplies supervision and shortest-distance references. At inference G ranks the moves, including when the executor supplies feedback. A legal path can stop short, and a successful one can still take a detour, so we score all three outcomes separately.
+
+\begin{table}[ht]\centering\small
+\caption{Research questions and the comparisons used to answer them.}
+\begin{tabular}{ll}\toprule
+Question & Comparison\\\midrule
+Which backbone should we use? & Development selection, then the same 200 ID maps\\
+Does feedback help? & Three feedback conditions on 400 paired drafts\\
+Does repair transfer? & Single- and double-error candidates, 200 each\\
+Which changes justify their cost? & Fixed-weight ablations and timed ID repairs\\
+\bottomrule\end{tabular}\end{table}
+
 \section{Related work}
 Path Planning from Natural Language (PPNL)~\citep{ppnl} evaluates whether a plan reaches a goal while respecting grid boundaries and obstacles. We use its single-goal executor to check candidate routes. Introducing one or two errors into a route lets us test whether a model can locate the first failure and still reach the goal after repair.
 
@@ -50,6 +63,8 @@ We compare two pretrained encoder--decoders under full fine-tuning. The instruct
 
 \textbf{Distributions.} The native single-error split (ID) has 200 invalid candidates, 50 per error type. The held-out double-error split (OOD) has 200 invalid candidates drawn from nine error-type combinations. Both splits contain held-out single-goal $6\times6$ layouts. The OOD designation refers to the composition of errors in the supplied route. For end-to-end evaluation we discard the candidate and use the 400 distinct environments.
 
+The six pairwise intersections of layout sets across training, development, ID and OOD were empty. Development covers 59 layouts. Its 50 valid routes include 25 shortest paths and 25 longer paths. Each test split has one candidate per layout. On ID, 150 candidates have an inserted illegal move and 50 end early. On OOD, 133 candidates contain two rejected moves and 67 combine an insertion with truncation. The upstream executor skips unknown tokens. The local evaluator explicitly rejects them when grading the ablations.
+
 \textbf{Metrics.} Feasibility requires delivery and legal execution of every move. Success additionally requires reaching the goal. Optimality requires success with BFS-shortest length. All use the full evaluation denominator. Candidate repair success is the fraction of initially invalid plans that become successful. End-to-end success uses all 400 environments as its denominator. Binary macro-F1 averages the valid and invalid class F1 scores. First-error localization requires the correct error index on a gold-invalid candidate. Structured macro-F1 additionally requires the exact diagnostic line and averages over supported semantic classes.
 
 \section{Model selection and feedback results}
@@ -76,6 +91,23 @@ Both backbones were subsequently evaluated on the same 200 single-error environm
 
 \textbf{Does feedback improve a generated draft?} In a separate paired experiment, we compared three workflows starting from identical drafts on 400 environments. Direct generation delivered 281 feasible, 248 successful and 245 shortest routes (70.25\%, 62.00\% and 61.25\%). Model feedback and repair increased these counts to 321, 311 and 307 (80.25\%, 77.75\% and 76.75\%). Executor feedback and repair yielded 324, 324 and 321 (81.00\%, 81.00\% and 80.25\%). Model feedback rescued 66 failed drafts and spoiled three successful ones. The net gain was 63 environments, a gain of 15.75 percentage points. Executor feedback solved a further 13 under the same proposal budget. This last comparison changes both the predicted destination and its verdict, so it cannot isolate the accuracy of V alone. 
 
+\begin{table}[ht]\centering\small
+\caption{Paired feedback experiment. Counts use 200 maps per source group. Pooled rates use all 400 maps. F, S and O denote feasible, successful and shortest routes.}\label{paired}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{ID maps}&\multicolumn{3}{c}{OOD-source maps}&\multicolumn{3}{c}{Pooled (\%)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Workflow & F & S & O & F & S & O & F & S & O\\
+\midrule
+Direct draft &135&121&120&146&127&125&70.25&62.00&61.25\\
+Model feedback &164&159&158&157&152&149&80.25&77.75&76.75\\
+Executor feedback &166&166&165&158&158&156&81.00&81.00&80.25\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+All three regressions began with a false collision alarm. Two repairs exhausted their attempts and one exhausted its available directions. Executor feedback solved 16 maps missed by model feedback and lost three that model feedback solved.
+
 \section{Error analysis and repair case studies}
 \begin{table}[ht]\centering\caption{Successful candidate repairs grouped by the first observable error.}\small
 \begin{tabular}{l rr rr}
@@ -91,6 +123,19 @@ Goal not reached &44/50&50/50&---&---\\
 \end{tabular}
 \end{table}
 Failure to reach the goal is detected at end of sequence, so it can occur second in a double-error candidate without appearing as its first error.
+
+\begin{table}[ht]\centering\small
+\caption{Frozen Flan baseline on supplied candidates. Each split has 200 invalid routes. The last three columns count successful repairs by remaining BFS distance from the gold prefix endpoint.}\label{dist}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Split & Binary F1 & Invalid recall & First step & Struct.\ F1 & 0 steps & 1--2 & 3 or more\\
+\midrule
+Single & 49.75\% & 198/200 & 94.0\% & 94.58\% & 29/29 & 84/102 & 52/69\\
+Double & 50.00\% & 200/200 & 97.0\% & 97.30\% & --- & 59/78 & 82/122\\
+\bottomrule
+\end{tabular*}
+\end{table}
+The first action failed in 25 single-error and 77 double-error candidates. The true accepted prefixes averaged 3.27 and 1.53 moves, respectively, despite similar start-to-goal distances (3.485 and 3.520 moves). The two splits thus differ in the distance left to repair as well as in error composition.
 
 \begin{figure}[ht]\centering
 \begin{minipage}[t]{.48\linewidth}\centering\includegraphics[width=\linewidth]{example-1.png}\par (a) False wall alarm\end{minipage}\hfill\begin{minipage}[t]{.48\linewidth}\centering\includegraphics[width=\linewidth]{example-2.png}\par (b) Repeated visits\end{minipage}\par\medskip
@@ -128,6 +173,8 @@ The final goal check gave the largest single-error gain among individual changes
 The difference between a feasible repair and a successful one was visible on both splits. Baseline delivered 184 legal repairs on ID, of which 19 stopped short, and 166 on OOD, of which 25 stopped short. Every feasible repair delivered by the combined method also reached its goal on these data. Route length remained a separate limitation. The baseline produced 82 shortest repairs on ID (41.0\%) and 94 on OOD (47.0\%). The combined method produced 96 (48.0\%) and 115 (57.5\%), respectively. A repair can thus be useful even if the preserved prefix has already made the shortest route unattainable. These figures score the path returned to the user before any loop removal.
 
 The error-type breakdown also helps interpret the double-error result. A collision was the first observable failure in 68 cases, of which baseline repaired 45 and the combination repaired 65. Even after detecting that collision, the planner still has to choose a legal continuation from the preceding cell. It can replace the entire suffix at that point, so achieving a successful repair does not require explicitly identifying both injected errors. First-error localization and eventual repair success capture different parts of this process.
+
+\paragraph{How far can a retained prefix be shortened?}Let $p$ be the number of moves before the true first error, $d$ the remaining BFS distance and $D$ the original shortest distance. Any repair retaining this prefix needs at least $p+d$ moves. Only 102 single-error and 132 double-error cases satisfy $p+d=D$. These counts describe the gold prefixes. A model may choose a different prefix, so the denominator for optimality remains 200.
 
 \subsection{End-to-end success and shortest paths}
 Each method starts from the same 400 maps without a supplied route. The first column counts legal arrivals. The second counts arrivals whose length equals the BFS shortest distance. Both rates use all 400 maps. The combined row adds loop removal to the three repair interventions.
@@ -179,6 +226,11 @@ Several training examples come from the same grid state. They teach the model ho
 Stepwise verification depends on the position supplied by C. If C predicts the wrong landing cell, V can give a locally correct verdict about that cell while the actual route has already diverged. The final goal check also uses C's prediction. To separate coordinate errors from verdict errors, we would replay the same actions twice, once with predicted coordinates and once with executor coordinates, and compare V's judgments at the first divergence.
 
 A route can also pass every local check while following the long side of a wall. If it never revisits a cell, loop removal leaves the detour intact. We would fine-tune G on more junctions where two legal, unvisited moves lead to different remaining distances, rewarding all tied shortest continuations. Holding V and the proposal budget fixed would let us test whether this training reduces excess moves while preserving arrival rate.
+
+\paragraph{Controls and reproducibility.}
+The paired design holds drafts fixed, but repair can use an additional 36 proposals. A continuation control with the same budget would help distinguish the effect of verification from that of additional computation. To isolate the effect of a second error, future tests could hold the map and first failure fixed while changing only the second error. Development determined the backbone, while examination of evaluation cases informed the policy design. An untouched test set would give a further check on the selected interventions.
+
+The supplementary ID evaluation used Python 3.12.10, PyTorch 2.11.0+cu128 and Transformers 5.20.0 with the executor matching the frozen protocol hash. Flan predictions matched the paired experiment on all 200 common ID cases. Timing used independent copies of the same draft cache in forward and reverse policy order. The final three of twelve measurements ran in a fresh process. Replayed drafts, cache sizes and policy outputs agreed. The archived timings cover individual experiments and do not establish cumulative team GPU-hours.
 
 \bibliographystyle{plainnat}
 \bibliography{reference}
