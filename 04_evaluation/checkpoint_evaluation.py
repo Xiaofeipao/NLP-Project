@@ -262,6 +262,7 @@ def evaluate(net, work, split, family, model_hash, full=False, *, executor_feedb
     if workflow_io.digest(blind_path) != freeze["inputs"][split] or workflow_io.digest(source) != freeze["source_splits"][split]:
         raise ValueError("Evaluation split changed")
     official = OfficialOracle(ROOT / "vendor/ppnl/executor-point-sg.py")
+    # The protocol pins the upstream file byte for byte, including comments. Document it here.
     assert official.sha256 == freeze["official_executor"]
     out = work / "scores" / family / split
     if (out / "done.json").exists():
@@ -324,7 +325,6 @@ def evaluate(net, work, split, family, model_hash, full=False, *, executor_feedb
             files={f: workflow_io.digest(out / f) for f in files},
         ),
     )
-    # Show progress so the run can be checked while it is working.
     print(
         json.dumps(
             dict(

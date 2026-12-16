@@ -36,7 +36,6 @@ def run_baseline():
     (end,), (repair,) = _run_evaluations(output, (("plain", False, False),), loop_metrics=False)
     # Fail if the measured numbers differ from the published table.
     common.check_results(output, [common.result_row("Baseline", repair, end)], baseline_only=True)
-    # Show progress so the run can be checked while it is working.
     print("Verified the baseline result row.")
 
 
@@ -64,7 +63,6 @@ def run_ablations():
     ]
     # Fail if the measured numbers differ from the published table.
     common.check_results(output, rows)
-    # Show progress so the run can be checked while it is working.
     print("Verified all six result rows.")
 
 
@@ -90,7 +88,6 @@ def compare_backbones(work):
         models[family] = checkpoint, weights
     scores = score_development(work, models)
     chosen = winner(scores)
-    # Show progress so the run can be checked while it is working.
     print(scores, chosen)
     assert chosen == expected["primary_model"]
 
@@ -139,12 +136,10 @@ def compare_executor_feedback(work):
     size = sum(score["pipeline"]["direct"]["n"] for score in scores.values())
     output = work / "summary.json"
     workflow_io.write_json_artifact(output, dict(n=size, counts=totals, splits=counts))
-    # Show progress so the run can be checked while it is working.
     print(json.dumps(dict(n=size, **totals), indent=2))
     expected = workflow_io.read(Path(__file__).with_name("executor_control_reference.json"))
     if counts != expected:
         raise SystemExit(f"Paired comparison differs from the recorded Hope results. See {output}.")
-    # Show progress so the run can be checked while it is working.
     print("Verified the paired executor-feedback comparison.")
 
 
@@ -230,7 +225,6 @@ def compare_and_test(work, models, frozen):
     if path.exists() and workflow_io.read(path) != decision:
         raise ValueError("A different formal selection already exists in this directory")
     workflow_io.write_json_artifact(path, decision)
-    # Show progress so the run can be checked while it is working.
     print(json.dumps(decision), flush=True)
     folder, weights = models[primary]
     assess(work, folder, weights, primary, [(split, True) for split in ("double_error", "single_error")])
@@ -244,7 +238,6 @@ def compare_and_test(work, models, frozen):
             },
         ),
     )
-    # Show progress so the run can be checked while it is working.
     print(json.dumps(dict(done=True, primary_model=primary)), flush=True)
 
 
@@ -303,7 +296,6 @@ def recheck(work):
         workflow_io.write_json_artifact(work / "rerun_confirmation.json", report)
         if not same:
             raise ValueError("Independent run differs. Both sets of predictions have been preserved.")
-        # Show progress so the run can be checked while it is working.
         print(
             json.dumps(dict(identical=True, checked_files=sum(len(r["same_files"]) for r in runs.values()))),
             flush=True,

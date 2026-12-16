@@ -43,7 +43,6 @@ def run(out=common.workflow_io.ROOT / "outputs"):
         if key == "end":
             metrics["optimal"] = sum(result["optimal"] for result in results)
         common.workflow_io.write_json_artifact(out / "wall_only" / (key + ".jsonl"), results, True)
-        # Show progress so the run can be checked while it is working.
         print(metrics, flush=True)
     # Save the measured counts used to build the final table.
     common.workflow_io.write_json_artifact(out / "wall_only/metrics.json", metrics)

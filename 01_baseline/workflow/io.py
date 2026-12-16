@@ -14,7 +14,7 @@ ERROR_SETS = ("single_error", "double_error")
 SOURCES = {
     # Keep the logical split keys stable: hashes and result columns use these names.
     # The double-error filename explicitly identifies its held-out test role.
-    # Iterating ERROR_SETS above loads the 200 single-error candidates first.
+    # The evaluator iterates ERROR_SETS to load the 200 single-error candidates first.
     "single_error": ROOT / "04_evaluation/data/single_error_200.jsonl",
     "double_error": ROOT / "04_evaluation/data/double_error_test_200.jsonl",
 }
@@ -29,14 +29,12 @@ def read(path):
 # Read one JSON object per non-empty line.
 # This is how the fixed training and evaluation examples are loaded.
 def rows_at(path):
-    # Close this file automatically after the block finishes.
     with path.open(encoding="utf-8") as stream:
         return [json.loads(line) for line in stream if line.strip()]
 
 
 # Compute a file hash so the run can detect changes.
 def digest(path):
-    # Close this file automatically after the block finishes.
     with path.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
@@ -48,7 +46,6 @@ def write_json_artifact(path, value, lines=False):
     # Create the output directory if it is missing.
     path.parent.mkdir(exist_ok=True, parents=True)
     tmp = path.with_name(path.name + ".pending")
-    # Close this file automatically after the block finishes.
     with tmp.open("w", encoding="utf-8", newline="\n") as f:
         if lines:
             for row in value:

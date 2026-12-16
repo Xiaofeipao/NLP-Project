@@ -116,17 +116,16 @@ def execute(grid: Grid, plan: str) -> Verdict:
             target = pos[0] + dr, pos[1] + dc
             if not grid.inside(target):
                 reason = "out_of_bounds"
-            # Try this alternative only if the earlier case did not apply.
             elif target in grid.obstacles:
                 reason = "obstacle_collision"
         record.update(to=target, reason=reason)
-        # Save this move and its predicted position for later inspection.
+        # Record the attempted destination before deciding whether to advance.
         trace.append(record)
         if reason:
             return Verdict(False, False, step, reason, trace)
         pos = target
     if pos != grid.goal:
-        # Save this move and its predicted position for later inspection.
+        # All moves were legal. EOS marks the missing arrival at action count + 1.
         trace.append({"step": len(tokens) + 1, "from": pos, "action": "<eos>",
                       "to": pos, "reason": "goal_not_reached"})
         return Verdict(False, True, len(tokens) + 1, "goal_not_reached", trace)

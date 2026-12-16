@@ -28,7 +28,7 @@ def load_cases():
     # Evaluate the one-error and two-error splits separately.
     for split in workflow_io.ERROR_SETS:
         raw = workflow_io.SOURCES[split].read_bytes()
-        # Confirm that the checkpoint still matches its recorded hash.
+        # Verify the exact test JSONL bytes before parsing any candidates.
         assert hashlib.sha256(raw).hexdigest() == hashes[split]
         cases.extend(
             {key: row[key] for key in ("id", "grid", "candidate")}
@@ -47,7 +47,6 @@ def load_cases():
 def load_baseline():
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
-    # Show progress so the run can be checked while it is working.
     print(torch.cuda.get_device_name(), flush=True)
     checkpoint = workflow_io.ROOT / "01_baseline/checkpoint"
     # Confirm that the checkpoint still matches its recorded hash.
@@ -96,11 +95,9 @@ def result_row(method, repair, end_to_end, *, erased=False, loop_removal_only=Fa
 # Fail loudly if a code or environment change alters any published row.
 def check_results(output, rows, *, baseline_only=False):
     reference = workflow_io.ROOT / "04_evaluation/results.csv"
-    # Close this file automatically after the block finishes.
     with reference.open(newline="") as stream:
         header, *expected = csv.reader(stream)
     results = output / "results.csv"
-    # Close this file automatically after the block finishes.
     with results.open("w", newline="") as stream:
         csv.writer(stream).writerows([header, *rows])
     if rows != (expected[:1] if baseline_only else expected):

@@ -53,7 +53,7 @@ def evaluate_end_to_end(output_root, arms, *, loop_metrics=True):
                 optimal += len(path.split()) == shortest_length
                 if score_loop_removal:
                     erased = erase(grid, path)
-                    # Keep predictions aligned with the cases they came from.
+                    # Replay the shortened path on the true grid before counting it as shortest.
                     assert execute(grid, erased).valid
                     result["erased"] = erased
                     erased_optimal += len(erased.split()) == shortest_length
@@ -73,7 +73,6 @@ def evaluate_end_to_end(output_root, arms, *, loop_metrics=True):
         metrics.append(row)
         # Save the measured counts used to build the final table.
         common.workflow_io.write_json_artifact(out / "metrics.json", metrics)
-        # Show progress so the run can be checked while it is working.
         print(row, flush=True)
 
     # Drop this reference so its memory can be reused.
@@ -116,7 +115,6 @@ def evaluate_supplied_candidates(output_root, arms):
         metrics.append(row)
         # Save the measured counts used to build the final table.
         common.workflow_io.write_json_artifact(out / "metrics.json", metrics)
-        # Show progress so the run can be checked while it is working.
         print(row, flush=True)
 
     # Drop this reference so its memory can be reused.

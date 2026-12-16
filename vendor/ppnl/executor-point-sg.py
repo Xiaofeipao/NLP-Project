@@ -3,9 +3,6 @@ import heapq
 import pandas as pd 
 import sys
 
-# Check a route with the upstream grid executor.
-# Replay actions in the upstream grid executor and report goal, wall, or boundary outcomes.
-# This function is preserved as the original control used for paired comparisons.
 def is_goal(grid, pos, actions, nx, ny):
     acts = ['up', 'down', 'left', 'right']
 
@@ -36,13 +33,9 @@ def is_goal(grid, pos, actions, nx, ny):
     else: 
         return 0
 
-# Search for a route with A-star.
-# Search the grid with a distance estimate to find a valid route.
-# The upstream helper provides a reference path for optimality checks.
 def a_star(grid, start, goal):
     actions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
 
-    # Estimate remaining distance for A-star search.
     def heuristic(position):
         return abs(position[0] - goal[0]) + abs(position[1] - goal[1])
 
@@ -56,7 +49,6 @@ def a_star(grid, start, goal):
             return len(path + [current])
 
         if current in visited:
-            # Skip the rest of this pass and try the next item.
             continue
 
         visited.add(current)
@@ -72,9 +64,6 @@ def a_star(grid, start, goal):
 
     return 100
 
-# Compute each reachable cell's distance to the goal.
-# Measure how far the action sequence ends from the goal.
-# Return the distance only when the route can be evaluated under the upstream rules.
 def distance_from_goal(grid, pos, actions, nx, ny):
     goal = ()
     for i in range(len(grid)):
@@ -103,16 +92,10 @@ def distance_from_goal(grid, pos, actions, nx, ny):
     
     return a_star(grid, (pos[0], pos[1]), (goal[0], goal[1]))
 
-# Check whether a valid route is shortest.
-# Compare a valid route with the reference route length.
-# A route is optimal only when it reaches the goal with no extra moves.
 def is_optimal(grid, ground_truth, pos, actions, nx, ny):
 
     return is_goal(grid, pos, actions, nx, ny) == 1 and (len(actions.replace(' ', '')) <= len(ground_truth.replace(' ', '')))
 
-# Summarize route validity and length metrics.
-# Count the upstream executor's validity and optimality results over a dataset.
-# Keep these historical metrics separate from the new six-method table.
 def get_metrics(data, data_original, nb_obstacles=None):
 
     ans = 0
@@ -130,7 +113,6 @@ def get_metrics(data, data_original, nb_obstacles=None):
         predicted = data[i]['generated'][0]
         truth = data[i]['ground_truth']
         if('Goal not reachable' in truth):
-            # Skip the rest of this pass and try the next item.
             continue
         obsts = 0
         for k in range(len(grid)):
@@ -146,13 +128,10 @@ def get_metrics(data, data_original, nb_obstacles=None):
                 
                 for k in range(len(grid)):
                     for p in range(len(grid[0])):
-                        # Show progress so the run can be checked while it is working.
                         print(grid[k][p], end = ' ')
                         if(grid[k][p] == 2):
                             init = (k, p)
-                    # Show progress so the run can be checked while it is working.
                     print()
-                # Show progress so the run can be checked while it is working.
                 print()
 
                 cnt += 1
@@ -163,7 +142,6 @@ def get_metrics(data, data_original, nb_obstacles=None):
                 elif(test == 2):
                     off_grid += 1
 
-                # Show progress so the run can be checked while it is working.
                 print(truth.split(' '))
                 pp = {
                     'n': len(truth.split(' ')[:-1]),
@@ -200,11 +178,9 @@ output_data = json.load(f)
 f2 = open(sys.argv[2])
 data_original = json.load(f2)
 
-# Show progress so the run can be checked while it is working.
 print(len(output_data), len(data_original))
 
 metrics, path_length = get_metrics(output_data, data_original, None)
 
 for metric in metrics:
-    # Show progress so the run can be checked while it is working.
     print(metric, metrics[metric])

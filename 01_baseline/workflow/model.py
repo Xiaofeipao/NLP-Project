@@ -126,14 +126,12 @@ class Network:
                         assert tuple(row[: len(self.prefix)]) == self.prefix
                         seq = row[len(self.prefix) :]
                         result.append(self.tok.decode(seq[: seq.index(self.eos)] if self.eos in seq else seq))
-                # Try this alternative only if the earlier case did not apply.
                 elif task == "V":
                     logits, _ = self.logits(group, [[(self.label_ids[0],)]] * len(group))
                     scores = logits[:, 0, self.label_ids].float()
                     if not torch.isfinite(scores).all():
                         raise ValueError("Nonfinite verifier scores")
                     result.extend(LABELS[i] for i in scores.argmax(1).tolist())
-                # Try this alternative only if the earlier case did not apply.
                 elif task == "G":
                     logits, tgt = self.logits(group, [self.moves] * len(group))
                     scores = -F.cross_entropy(logits.float().transpose(1, 2), tgt, reduction="none").sum(1)

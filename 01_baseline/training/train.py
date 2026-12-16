@@ -225,7 +225,6 @@ def train(work, family, base):
                 )
                 # Save live loss and GPU usage so a long training run can be inspected.
                 workflow_io.write_json_artifact(out / "progress.json", progress)
-                # Show progress so the run can be checked while it is working.
                 print(json.dumps(dict(family=family, **progress)), flush=True)
         optimizer.zero_grad(set_to_none=True)
         # Stage files here until the full checkpoint or comparison is ready.

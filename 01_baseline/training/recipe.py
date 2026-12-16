@@ -59,7 +59,6 @@ def schedule(rows):
     for r in rows:
         if r["task"] == "C":
             w = Fraction(len(cases), len(actions))
-        # Try this alternative only if the earlier case did not apply.
         elif r["task"] == "G":
             w = Fraction(1, 2)
         else:
@@ -101,5 +100,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "outputs/part1_baseline/data")
     args = parser.parse_args()
-    # Show progress so the run can be checked while it is working.
     print(json.dumps(prepare(args.out), indent=2))

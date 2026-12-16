@@ -37,7 +37,7 @@ def generate(case, prompts, limit=LIMIT):
     state, moves, trace = initial_prompt_fields(case["grid"]), [], []
     # Remember why the route ended here.
     status = "attempt_limit"
-    # Make no more than the allowed number of attempts.
+    # The continuation budget counts attempted moves, including rejections. Extra C ranking queries share that move attempt.
     for _ in range(limit):
         # Ask G which move it prefers here, then wait for its ranking.
         ranked = yield "G", prompts["G"].format(**state)
@@ -143,7 +143,7 @@ def verify(case, prompts, *, endpoint=False, feedback=None):
                 arrived=arrived,
                 rejected_action=action if action in MOVES else None,
             )
-        # Keep this accepted move in the route we will repair.
+        # An intermediate arrival is still part of the prefix. Read the next supplied move, if any.
         prefix.append(action)
         state["current"], arrived = event["cell"], verdict == "valid"
 
@@ -195,7 +195,7 @@ def repair(case, prompts, limit=LIMIT, *, endpoint=False, soft_revisit=False, fe
         revisit_cost = import_module("02_improvements.02_soft_revisit_penalty.revisit").revisit_cost
         visits.update(event["cell"] for event in checked.trace[:len(prefix)])
 
-    # Make no more than the allowed number of attempts.
+    # The continuation budget counts attempted moves, including rejections. Extra C ranking queries share that move attempt.
     for _ in range(limit):
         # Ask G which move it prefers here, then wait for its ranking.
         ranked = yield "G", prompts["G"].format(**state)
@@ -228,7 +228,7 @@ def repair(case, prompts, limit=LIMIT, *, endpoint=False, soft_revisit=False, fe
             # Skip the rest of this pass and try the next item.
             continue
 
-        # Keep this accepted move in the route we will repair.
+        # An intermediate arrival is still part of the prefix. Read the next supplied move, if any.
         prefix.append(action)
         # Move the current state to C's predicted landing cell.
         state["current"] = event["cell"]
