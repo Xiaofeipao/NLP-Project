@@ -1,4 +1,4 @@
-"""Freeze the inputs and training schedule for the historical model comparison."""
+"""Freeze the inputs and training schedule for the matched backbone comparison."""
 
 from collections import Counter, defaultdict
 from fractions import Fraction

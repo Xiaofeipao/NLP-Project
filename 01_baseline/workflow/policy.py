@@ -1,4 +1,4 @@
-"""The three G/C/V flows in Figure 2 and their shared inference scheduler."""
+"""The three baseline G/C/V workflows and their shared inference scheduler."""
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -33,7 +33,7 @@ def initial_prompt_fields(grid):
 # Start with the map alone and build a draft one move at a time.
 # Stop on a predicted goal, an unusable C answer, or the move limit; this draft is not yet executor-verified.
 def generate(case, prompts, limit=LIMIT):
-    """Figure 2: use G then C to draft a route from a map."""
+    """Use G then C to draft a route from a map."""
     state, moves, trace = initial_prompt_fields(case["grid"]), [], []
     # Remember why the route ended here.
     status = "attempt_limit"
@@ -121,7 +121,7 @@ def _accept_arrival(arrived, state, endpoint):
 # Read the supplied route from left to right and stop at its first bad move.
 # Return the accepted prefix, current cell, diagnosis, and rejected move for repair.
 def verify(case, prompts, *, endpoint=False, feedback=None):
-    """Figure 2: check the candidate and keep the prefix before its first error."""
+    """Check the candidate and keep the prefix before its first error."""
     state = initial_prompt_fields(case["grid"])
     actions = case["candidate"].split()
     prefix, trace = [], []
@@ -159,7 +159,7 @@ def verify(case, prompts, *, endpoint=False, feedback=None):
 # Keep the prefix found by verification and ask G for replacement moves.
 # C and V check each new move; optional visit and endpoint rules change ranking and delivery only.
 def repair(case, prompts, limit=LIMIT, *, endpoint=False, soft_revisit=False, feedback=None):
-    """Figure 2: verify the candidate, then use G, C and V to extend its prefix."""
+    """Verify the candidate, then use G, C and V to extend its prefix."""
     checked = yield from verify(case, prompts, endpoint=endpoint, feedback=feedback)
     state, prefix = checked.state, checked.prefix
     trace = []

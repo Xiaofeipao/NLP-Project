@@ -192,6 +192,8 @@
 ## 9. `05_experiments/run.py`：把所有实验串起来
 
 - `_run_evaluations` 同时跑端到端与给定候选的评估；`run_baseline` 只核基线一行；`run_ablations` 跑四个策略配置、单独墙提示词和去环展示，组装六行并对 `results.csv`。
+- [compare_matched_id.py](05_experiments/compare_matched_id.py) 读取已冻结的开发集选择，在同一批 200 条 ID 案例上比较两个模型（报告表 3）。
+- [time_draft_repair.py](05_experiments/time_draft_repair.py) 用同批 Flan 草稿分别计时，秒数对应整批 200 张地图的修复阶段。
 - `compare_backbones` 从仓库自带 Flan/BART 检查点读取哈希、在开发集评分，并核对仓库保存的模型选择决定。
 - `compare_executor_feedback` 固定选中的 Flan 权重，在单错/双错地图上比较 direct、自修复、真实执行器反馈修复，汇总可行、成功、最优计数，并与 `executor_control_reference.json` 对照。
 - `development` 把**直接规划成功率、结构化验证宏 F1、候选自修复成功率**等权平均；`winner` 按此分数以及预设的平局次序选模型。冻结记录里 Flan 为约 81.23%，BART 为约 72.76%，所以六方法表用 Flan。
@@ -232,11 +234,11 @@
 | `05_experiments/model_selection/data/protocol.json` | 冻结训练来源、开发/测试输入哈希、指标与选模规则。 |
 | `05_experiments/model_selection/data/state_ids.json` | 训练来源的 4,000 个状态 ID，用来查有无遗漏或混入。 |
 | `05_experiments/model_selection/flan_t5_base_dev.json`、`05_experiments/model_selection/bart_base_dev.json` | 两个骨干模型的开发集结果快照，方便追查选择。 |
-| `05_experiments/model_selection/selection.json` | 开发集选择结论、两模型分数与权重哈希；留出测试只允许打开这里选中的模型。 |
+| `05_experiments/model_selection/selection.json` | 开发集选择结论、两模型分数与权重哈希；主实验采用开发集胜者，双模型同集对照另用已登记的两个检查点。 |
 | `05_experiments/executor_control_reference.json` | 真实执行器反馈对照实验的固定计数，用于重跑核对。 |
 | `Report/main.tex` | 论文正文 LaTeX 源文件；讲研究问题、方法、实验和结果。 |
 | `Report/neurips_2026_for_aiaa4051.sty` | LaTeX 版式样式，控制排版而非规划算法。 |
-| `Report/main.pdf`、`Report/cases.pdf` | 论文和案例展示的编译后 PDF；属于阅读材料，不是程序输入。 |
+| `Report/main.pdf` | 当前英文报告（含案例图）的 PDF；属于阅读材料，不是程序输入。 |
 
 ## 11. 想自己追一条记录时怎么读
 

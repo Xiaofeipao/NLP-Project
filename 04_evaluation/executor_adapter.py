@@ -1,4 +1,4 @@
-"""Adapt the upstream executor for the historical comparison."""
+"""Adapt the upstream executor for the paired feedback comparison."""
 
 import ast
 import hashlib

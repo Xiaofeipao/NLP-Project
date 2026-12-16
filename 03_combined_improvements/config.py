@@ -1,7 +1,7 @@
 # Each entry is (name, use revisit penalty, require final goal check).
 # The wall prompt is selected separately when the arm name is wall_both.
 ARMS = [
-    # Original Hope repair policy, with both optional rules off.
+    # Baseline repair policy, with both optional rules off.
     ('plain', False, False),
     # Prefer cells visited fewer times while keeping the original delivery rule.
     ('soft', True, False),

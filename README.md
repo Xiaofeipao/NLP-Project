@@ -8,7 +8,7 @@ This project tests whether verification and repair improve a fine-tuned planner.
 
 ## Model selection and methods
 
-Flan-T5-base and BART-base shared a training budget and were compared on development data. The selection score averaged direct planning success, structured verification macro-F1 and repair success on invalid candidates. Flan-T5-base scored 81.23% and BART-base scored 72.76%. All six configurations below use the selected Flan-T5-base weights.
+Flan-T5-base and BART-base shared a training budget and were compared on development data. The selection score averaged direct planning success, structured verification macro-F1 and repair success on invalid candidates. Flan-T5-base scored 81.23% and BART-base scored 72.76%. After selection, both backbones were evaluated on the same 200 in-distribution test maps (Table 3 of the [report](Report/main.pdf)). See the [matched comparison and timing commands](05_experiments/README.md#matched-id-comparison-and-timing). All six configurations below use the selected Flan-T5-base weights.
 
 - [01 Baseline](01_baseline/README.md) contains the shared generation, verification and repair workflow, and the code that trains its G/C/V model.
 - [02 Individual improvements](02_improvements/) changes the wall prompt, penalizes revisits, checks the predicted goal at delivery, or removes loops.
@@ -34,7 +34,7 @@ cd NLP-Project
 git lfs pull
 ```
 
-Install the CUDA environment listed in requirements.txt, then run `python -m 05_experiments.run ablations` from the repository root. The runner uses the bundled original Hope Flan-T5-base checkpoint, verifies both frozen splits, regenerates all predictions, and checks its generated table against the reference CSV. GPU batching and cache order follow the recorded runs.
+Install the CUDA environment listed in requirements.txt, then run `python -m 05_experiments.run ablations` from the repository root. The runner uses the bundled baseline Flan-T5-base checkpoint, verifies both frozen splits, regenerates all predictions, and checks its generated table against the reference CSV. GPU batching and cache order follow the recorded runs.
 
 Run the baseline by itself with:
 
@@ -48,4 +48,4 @@ The [experiment commands](05_experiments/README.md) also cover model selection, 
 
 ### Validation status
 
-A CUDA run at commit `ba53fd9` matched all six published rows.
+The recorded CUDA ablation run at commit `ba53fd9` matched all six published rows.

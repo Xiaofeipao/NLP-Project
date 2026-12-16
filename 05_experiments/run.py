@@ -17,7 +17,7 @@ CONTROL_ARMS = ("direct", "self_repair", "executor_repair")
 CONTROL_METRICS = ("feasible", "success", "optimal")
 
 
-# Run both map-only planning and repair of supplied routes.
+# Run both end-to-end planning and repair of supplied routes.
 def _run_evaluations(output, arms, *, loop_metrics=True):
     evaluation = import_module("04_evaluation.path_evaluation")
     # Score planning from maps without a supplied route.
@@ -139,7 +139,7 @@ def compare_executor_feedback(work):
     print(json.dumps(dict(n=size, **totals), indent=2))
     expected = workflow_io.read(Path(__file__).with_name("executor_control_reference.json"))
     if counts != expected:
-        raise SystemExit(f"Paired comparison differs from the recorded Hope results. See {output}.")
+        raise SystemExit(f"Paired comparison differs from the recorded paired-control results. See {output}.")
     print("Verified the paired executor-feedback comparison.")
 
 
