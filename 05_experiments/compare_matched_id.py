@@ -38,6 +38,10 @@ assert all(set(x) == {"id", "grid", "candidate"} for x in blind)
 
 
 def compare(family, target):
+    # Refuse to overwrite a completed comparison before loading its model.
+    dest = target / family
+    if dest.exists():
+        raise FileExistsError(f"Comparison output already exists: {dest}")
     checkpoint = root / "01_baseline/checkpoint" if family == "flan_t5_base" else store / family
     sha = io.digest(checkpoint / "model.safetensors")
     assert sha == choice["scores"][family]["weights"]
@@ -62,7 +66,6 @@ def compare(family, target):
     correct = sum(x["prediction"] != "valid" for x in scores)
     metrics["invalid_recall"] = correct / 200
     metrics["binary_macro_f1"] = correct / (200 + correct)  # valid F1 is zero
-    dest = target / family
     dest.mkdir(parents=True, exist_ok=False)
     hashes = {}
     for name, obj in (("candidate_predictions.jsonl", candidates), ("generated_predictions.jsonl", drafts),
