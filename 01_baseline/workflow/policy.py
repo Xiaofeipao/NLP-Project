@@ -228,7 +228,7 @@ def repair(case, prompts, limit=LIMIT, *, endpoint=False, soft_revisit=False, fe
             # Skip the rest of this pass and try the next item.
             continue
 
-        # An intermediate arrival is still part of the prefix. Read the next supplied move, if any.
+        # Append the accepted continuation before checking whether to deliver it.
         prefix.append(action)
         # Move the current state to C's predicted landing cell.
         state["current"] = event["cell"]
