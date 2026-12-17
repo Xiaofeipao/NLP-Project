@@ -26,10 +26,10 @@ The report's metrics are recorded in [the reference table](04_evaluation/results
 
 ## Run the evaluation
 
-Clone the `codex/line-comments-code-revision` branch and fetch its checkpoint files with Git LFS.
+Clone the `main` branch and fetch its checkpoint files with Git LFS.
 
 ```shell
-git clone --branch codex/line-comments-code-revision --single-branch https://github.com/Xiaofeipao/NLP-Project.git
+git clone --branch main --single-branch https://github.com/Xiaofeipao/NLP-Project.git
 cd NLP-Project
 git lfs pull
 ```
