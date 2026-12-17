@@ -1,3 +1,5 @@
+# Checkpoint provenance verification, training dispatch and export.
+
 """Load, validate and export checkpoints for training-based comparisons."""
 
 import os
@@ -9,36 +11,28 @@ from tempfile import TemporaryDirectory
 
 from .recipe import MODELS, workflow_io
 
+# Store the expected fingerprint of the reusable archived Flan checkpoint.
 LEGACY_WEIGHTS = "e862b3087a58d8e26be594a016571e51b3712589f54ed454ba72f57592e9c473"
 
 
-# Copy verified checkpoints into the evaluation layout.
-# Put each chosen checkpoint where the evaluation code expects it.
-# Check the copied weights, tokenizer, and config so a stale or partial export cannot be scored.
+# Install reloadable checkpoints in the evaluation directory and validate their fingerprints.
 def export_models(work, models):
     """Install immutable, reloadable checkpoints at the paths used by the prediction CLI."""
     root = work / "models/expanded"
-    # Create the output directory if it is missing.
     root.mkdir(parents=True, exist_ok=True)
-    # Run the same procedure for each model family.
     for family, (source, weights) in models.items():
         dest = root / family
-        # Build the file only if it is not already present.
         if not dest.exists():
-            # Stage files here until the full checkpoint or comparison is ready.
             with TemporaryDirectory(dir=root) as tmp:
                 stage = Path(tmp) / "model"
-                # Create the output directory if it is missing.
                 stage.mkdir()
                 for item in source.iterdir():
                     if item.is_file():
-                        # Try the next operation and handle a failure below.
                         try:
+                            # Create a hard link to reuse the model file without duplicating its disk contents.
                             os.link(item, stage / item.name)
-                        # Handle the failure raised by the preceding operation.
                         except OSError:
                             shutil.copy2(item, stage / item.name)
-                # Stop if the file no longer matches the frozen version.
                 if workflow_io.digest(stage / "model.safetensors") != weights:
                     raise ValueError("Checkpoint changed during export")
                 stage.rename(dest)
@@ -50,9 +44,7 @@ def export_models(work, models):
             raise ValueError(f"Invalid exported model at {dest}")
 
 
-# Load a checkpoint and verify where it came from.
-# Reuse the archived Flan run only when its data and base model match the frozen record.
-# Otherwise train or resume the requested family, then verify its final update count and weight hash.
+# Obtain a historical or newly trained checkpoint and verify its training provenance.
 def get_checkpoint(work, bases, family, history, protocol):
     legacy = history is not None and family == "flan_t5_base"
     if legacy:
@@ -95,8 +87,6 @@ def get_checkpoint(work, bases, family, history, protocol):
             or config["pretrained_sha256"] != MODELS[family][2]
         ):
             raise ValueError("The candidate was trained with a different corpus or base checkpoint")
-    # Stop if the file no longer matches the frozen version.
     if receipt["updates"] != 375 or workflow_io.digest(folder / "model.safetensors") != weights:
-        # Reject a missing, incomplete, or mismatched model checkpoint.
         raise ValueError("Invalid third checkpoint")
     return folder, weights

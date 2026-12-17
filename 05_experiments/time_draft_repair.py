@@ -3,8 +3,9 @@ from .compare_matched_id import ev, io, torch, root, choice, data, blind, store,
 from importlib import import_module
 from collections import Counter
 from pathlib import Path
-from ppnl.core import Grid, shortest_path, execute
 import time
+
+grid_rules = import_module("04_evaluation.grid_rules")
 
 def main():
     policy = ev.policy
@@ -37,8 +38,8 @@ def main():
     ev.predictions(io.rows_at(data / "dev.jsonl")[:8], net.predict, True, True)
     envs = sorted(blind, key=ev.env_key)
     out.mkdir(parents=True, exist_ok=False)
-    grids = [Grid.from_dict(x["grid"]) for x in envs]
-    optimal = [len(shortest_path(g)) for g in grids]
+    grids = [grid_rules.Grid.from_dict(x["grid"]) for x in envs]
+    optimal = [len(grid_rules.shortest_path(g)) for g in grids]
     draft_cache = {}
     torch.cuda.synchronize()
     t = time.perf_counter()
@@ -72,13 +73,13 @@ def main():
             paths = []
             for i, (r, g) in enumerate(zip(results, grids, strict=True)):
                 assert r["id"] == cases[i]["id"]
-                if r["repair_status"] in policy.DELIVERED and execute(g, r["repaired_path"]).valid:
+                if r["repair_status"] in policy.DELIVERED and grid_rules.execute(g, r["repaired_path"]).valid:
                     paths.append((i, r["repaired_path"]))
             shortest = sum(len(p.split()) == optimal[i] for i, p in paths)
             t = time.perf_counter()
             erased = [(i, erase(grids[i], p)) for i, p in paths]
             cpu_s = time.perf_counter() - t
-            assert all(execute(grids[i], p).valid for i, p in erased)
+            assert all(grid_rules.execute(grids[i], p).valid for i, p in erased)
             reduced = sum(len(p.split()) == optimal[i] for i, p in erased)
             row = dict(arm=name, trial=trial, repair_s=elapsed, inputs=sum(counts.values()), by_task=dict(counts),
                        peak_bytes=peak, success=len(paths), shortest=shortest, shortest_after_erase=reduced,

@@ -1,12 +1,11 @@
-# Each entry is (name, use revisit penalty, require final goal check).
-# The wall prompt is selected separately when the arm name is wall_both.
+# Switches for the reported repair-policy configurations.
+
+# Each row gives the experiment name, the soft revisit switch and the final goal check.
+# The evaluator loads the wall prompt for wall_both and removes loops for its final score.
+# List each reported configuration with its revisit and endpoint-check switches.
 ARMS = [
-    # Baseline repair policy, with both optional rules off.
     ('plain', False, False),
-    # Prefer cells visited fewer times while keeping the original delivery rule.
     ('soft', True, False),
-    # Keep G's ranking but verify the predicted endpoint before delivery.
     ('gate', False, True),
-    # Combine wall prompting with revisit ranking and the endpoint check.
     ('wall_both', True, True),
 ]

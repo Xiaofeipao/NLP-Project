@@ -1,6 +1,6 @@
 # Experiments
 
-Run these commands from the repository root after installing the CUDA dependencies and fetching the Git LFS weights.
+Run these commands from the project root with Python 3.11 or newer and the CUDA dependencies. Both fine-tuned weights listed in the [root README](../README.md) are available through Git LFS. Baseline, ablations and executor-control use Flan. The model comparison commands also need BART.
 
 | Command | What it runs | Output directory |
 |---|---|---|
@@ -13,12 +13,12 @@ Run these commands from the repository root after installing the CUDA dependenci
 
 ## Matched ID comparison and timing
 
-After development selection, run these commands from the repository root with the bundled checkpoints.
+After development selection, run these commands from the repository root with the included checkpoints.
 
-The measurements in report Table 3 and the repair-timing study were recorded with Python 3.12.10, PyTorch 2.11.0+cu128, Transformers 5.20.0 and Tokenizers 0.23.3. The root requirements file specifies the CUDA environment for the six-method ablation. Use the recorded supplementary environment when reproducing these measurements; timing depends on hardware and software versions.
+The measurements in a supplementary matched ID comparison and the repair-timing study were recorded with Python 3.12.10, PyTorch 2.11.0+cu128, Transformers 5.20.0 and Tokenizers 0.23.3. The root requirements file specifies the CUDA environment for the six-method ablation. Use the recorded supplementary environment when reproducing these measurements; timing depends on hardware and software versions.
 
-1. `python -m 05_experiments.compare_matched_id` evaluates both frozen backbones on the same 200 single-error cases for report Table 3. Each model writes predictions, metrics and a receipt to `outputs/matched_id/<family>/`.
-2. `python -m 05_experiments.time_draft_repair` uses the Flan drafts from step 1 to time the repair stage of end-to-end planning. The two trials process policies in opposite orders. The per-trial counts and batch times are in `outputs/id_repair_timing/summary.json`. These scripts use fresh output directories for their results.
+1. `python -m 05_experiments.compare_matched_id` evaluates both frozen backbones on the same 200 single-error cases for a supplementary matched ID comparison. Each model writes predictions, metrics and a receipt to `outputs/matched_id/<family>/`.
+2. `python -m 05_experiments.time_draft_repair` uses the Flan drafts from step 1 to time the repair stage of end-to-end planning. The two trials process policies in opposite orders. Keep the default output folder in step 1. Step 2 reads outputs/matched_id/flan_t5_base/generated_predictions.jsonl and done.json. The per-trial counts and batch times are in `outputs/id_repair_timing/summary.json`. These scripts use fresh output directories for their results.
 
 ## Selected methods in the report
 

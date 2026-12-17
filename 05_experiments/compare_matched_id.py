@@ -30,7 +30,7 @@ assert io.digest(ev.SOURCES["single_error"]) == protocol["source_splits"]["singl
 assert all(io.digest(io.PROMPTS / (task + ".txt")) == value for task, value in protocol["prompts"].items())
 for family, row in choice["scores"].items():
     assert io.digest(store / (family + "_dev.json")) == row["metrics_sha256"]
-oracle = ev.OfficialOracle(root / "vendor/ppnl/executor-point-sg.py")
+oracle = ev.OfficialOracle(root / "04_evaluation/vendor/ppnl/executor-point-sg.py")
 assert oracle.sha256 == protocol["official_executor"]
 blind = io.rows_at(inputs)
 assert len(blind) == len({ev.env_key(x) for x in blind}) == 200

@@ -2,4 +2,4 @@
 *.jsonl -text
 *.txt -text
 *.json -text
-vendor/ppnl/*.py -text
+04_evaluation/vendor/ppnl/*.py -text

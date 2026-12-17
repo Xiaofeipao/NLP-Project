@@ -4,4 +4,4 @@
 
 [Original receipt](https://github.com/Xiaofeipao/NLP-Project/blob/main/Report/evidence/rerun_confirmation.json)
 
-Table 5 uses `runs[family + "/dev"].inference_wall_s` and `model_inputs_evaluated`. Throughput divides the latter by the former. The receipt reports an RTX 3050 and records prediction-file agreement with the original run. This is an archived confirmation measurement. Per-method latency, paired peak memory, and repeated timing trials remain unavailable in this report.
+The archived development measurements are stored in `runs[family + "/dev"].inference_wall_s` and `model_inputs_evaluated`. Throughput divides the latter by the former. The receipt reports an RTX 3050 and records prediction-file agreement with the original run. This is an archived confirmation measurement. This receipt covers the archived confirmation run. The supplementary matched-ID and policy-timing commands are documented separately in [Experiments](../../05_experiments/README.md).

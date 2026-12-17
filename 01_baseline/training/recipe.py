@@ -1,4 +1,6 @@
-"""Freeze the inputs and training schedule for the matched backbone comparison."""
+# Frozen model identities, data preparation and weighted source-state scheduling.
+
+"""Freeze the inputs and training schedule for the historical model comparison."""
 
 from collections import Counter, defaultdict
 from fractions import Fraction
@@ -8,11 +10,15 @@ import random
 
 
 from ..workflow import io as workflow_io
-# Locate files relative to this repository.
+# Resolve the repository root relative to this module so paths do not depend on the shell directory.
 ROOT = workflow_io.ROOT
+# Define the five allowed V labels in the order used for class indices and prediction.
 LABELS = workflow_io.LABELS
+# Fix the random seed used by the registered training schedule.
 SEED = 42
+# Set the number of optimizer updates between saved checkpoint intervals.
 UPDATES = 125
+# Record the allowed backbone names, upstream revisions, and base/tokenizer file hashes.
 MODELS = {
     "flan_t5_base": (
         "google/flan-t5-base",
@@ -29,9 +35,7 @@ MODELS = {
 }
 
 
-# Prepare the frozen data and training settings.
-# Copy the registered input files into the work directory after checking their hashes.
-# This gives training and evaluation the same fixed cases on every run.
+# Copy the archived blind input files and protocol into a working directory.
 def prepare(out):
     """Install the frozen selection inputs from the original experiment."""
     import shutil
@@ -40,45 +44,54 @@ def prepare(out):
     return workflow_io.read(out / "protocol.json")
 
 
-# Build the fixed training schedule.
-# Group the G, C, and V examples into the recorded update order.
-# The returned weights keep task and V-class contributions balanced during training.
+# Group examples by source state and return the fixed update order, weights and normalization.
 def schedule(rows):
+    # Create independent source-state groups for coordinate updates and joint action/verdict updates.
     groups = {s: defaultdict(list) for s in ("C", "GV")}
     actions = {}
     for i, r in enumerate(rows):
+        # Associate each row index with its source state and appropriate training stream.
         groups["C" if r["task"] == "C" else "GV"][r["case"]].append(i)
         if r["task"] == "C":
             actions[r["id"][:-2]] = r["text"].splitlines()[1].removeprefix("Action: ")
+    # Use a stable source-state order before the seeded shuffle.
     cases = sorted(groups["C"])
     assert set(cases) == set(groups["GV"]) and len(cases) >= UPDATES
+    # Count V examples for each label/action pair to support balanced weighting.
     cells = Counter((r["answers"][0], actions[r["id"]]) for r in rows if r["task"] == "V")
+    # Count distinct action groups represented within each V label.
     words = Counter(label for label, action in cells)
     assert set(words) == set(LABELS)
     weights = []
     for r in rows:
         if r["task"] == "C":
+            # Normalize C examples so their aggregate contribution equals the source-state count.
             w = Fraction(len(cases), len(actions))
         elif r["task"] == "G":
+            # Assign one half of each source state's joint G/V weight to its G example.
             w = Fraction(1, 2)
         else:
             label = r["answers"][0]
+            # Balance V labels and distinct action groups while giving V half of the joint G/V weight.
             w = Fraction(len(cases), 10 * words[label] * cells[label, actions[r["id"]]])
+        # Convert the exact rational sample weight into a floating-point value for training.
         weights.append(float(w))
     streams = {}
+    # Schedule one pass over C examples and two passes over G/V examples.
     for name, passes in (("C", 1), ("GV", 2)):
         stream = []
         for cycle in range(passes):
             rng = random.Random(SEED + (0 if name == "C" else 100) + cycle)
             order = cases.copy()
+            # Shuffle source states using the stream-specific deterministic random generator.
             rng.shuffle(order)
             for j in range(UPDATES):
                 batch = [
                     i
-                    # Process each test case separately before counting results.
                     for case in order[j * len(cases) // UPDATES : (j + 1) * len(cases) // UPDATES]
                     for i in groups[name][case]
                 ]
+                # Shuffle examples inside this update without mixing in states from other updates.
                 rng.shuffle(batch)
                 stream.append(batch)
         streams[name] = stream
@@ -91,6 +104,7 @@ def schedule(rows):
                 ("GV", 2 * j + 1, streams["GV"][2 * j + 1]),
             ]
         )
+    # Return 375 interleaved updates, sample weights and source states per update.
     return batches, weights, len(cases) / UPDATES
 
 

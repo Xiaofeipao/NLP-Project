@@ -1,3 +1,5 @@
+# Blind inference, structured diagnosis metrics and evaluation receipts.
+
 """Predict on frozen inputs, score the results and save reproducible evaluation receipts."""
 
 from collections import Counter, defaultdict
@@ -8,7 +10,7 @@ import time
 
 import torch
 
-from ppnl.core import Grid, parse_verdict, shortest_path
+from .grid_rules import Grid, parse_verdict, shortest_path
 
 from .executor_adapter import ExecutorFeedback, OfficialOracle
 
@@ -17,16 +19,17 @@ policy = import_module("01_baseline.workflow.policy")
 Network = import_module("01_baseline.workflow.model").Network
 ERROR_SETS, LABELS, ROOT = workflow_io.ERROR_SETS, workflow_io.LABELS, workflow_io.ROOT
 
-SOURCES = {"dev": ROOT / "data/derived/dev.jsonl", **workflow_io.SOURCES}
+SOURCES = {"dev": ROOT / "04_evaluation/data/dev_gold.jsonl", **workflow_io.SOURCES}
+# Identify the frozen exact-diagnosis scoring definition used by evaluation receipts.
 METRIC = "exact_line_by_gold_supported_type_v1"
 
 
-# Load the reference answers for evaluation.
+# Load the reference verification examples for a named data split.
 def gold_rows(split):
     return [r for r in workflow_io.rows_at(SOURCES[split]) if r.get("task", "verification") == "verification"]
 
 
-# Give equivalent maps a shared evaluation key.
+# Create a hashable key including map size, walls, start and goal for environment deduplication.
 def env_key(case):
     grid = case["grid"]
     return (
@@ -38,74 +41,77 @@ def env_key(case):
     )
 
 
-# Get model outputs for the requested task.
-# Generate the model outputs needed for direct planning, verification, and repair.
-# Use the same drafts for feedback comparisons so the methods face matching cases.
+# Run blind candidate repair and unique-map generation, with optional self/executor repairs.
 def predictions(blind, predict, full, separate_generation_batch=False, *, feedback=None):
     if any(set(r) != {"id", "grid", "candidate"} for r in blind):
         raise ValueError("Model input files must contain only blind fields")
     ps, cache = workflow_io.templates(), {}
     start = time.perf_counter()
+    # Run repair on the supplied invalid or valid candidates using the shared scheduler.
     candidate = policy.run_model_requests([policy.repair(c, ps) for c in blind], predict, cache)
     unique = {}
     for c in blind:
         unique.setdefault(env_key(c), c)
     # Score each environment once, with a stable independent batch for the generation arms.
+    # Deduplicate maps and choose the recorded ordering for the generation batch.
     envs = [unique[key] for key in sorted(unique)] if separate_generation_batch else list(unique.values())
+    # Use an independent generation cache when the split protocol requires separate batches.
     env_cache = {} if separate_generation_batch else cache
+    # Build the collection of generated drafts or map/candidate records used in end-to-end evaluation.
     generated = policy.run_model_requests([policy.generate(c, ps) for c in envs], predict, env_cache)
     if full:
+        # Attach each generated draft to its original map as the candidate for subsequent repair.
         pending = [
             dict(id=c["id"], grid=c["grid"], candidate=g["plan"])
             for c, g in zip(envs, generated, strict=True)
         ]
+        # Apply model-based verification and repair to the generated draft batch.
         self_fix = policy.run_model_requests([policy.repair(c, ps) for c in pending], predict, env_cache)
         for draft, repair in zip(generated, self_fix, strict=True):
-            # Keep predictions aligned with the cases they came from.
             assert draft["id"] == repair["id"]
             draft["self_repair"] = repair
-        # Use the executor's answer for the control experiment when one is supplied.
         if feedback is not None:
+            # Repair the same generated drafts using exact executor feedback.
             executor_repairs = policy.run_model_requests(
                 [policy.repair(case, ps, feedback=feedback) for case in pending], predict, env_cache
             )
             for draft, repair in zip(generated, executor_repairs, strict=True):
-                # Keep predictions aligned with the cases they came from.
                 assert draft["id"] == repair["id"]
                 draft["executor_repair"] = repair
+    # Collect prediction time and model-request counts for the evaluation receipt.
     runtime = dict(
         inference_wall_s=time.perf_counter() - start,
         distinct_model_prompts=len(cache.keys() | env_cache.keys()),
         model_inputs_evaluated=len(cache) + (len(env_cache) if separate_generation_batch else 0),
     )
-    # Use the executor's answer for the control experiment when one is supplied.
     if feedback is not None:
         runtime.update(executor_feedback_cpu_wall_s=feedback.seconds, executor_feedback_calls=feedback.calls)
     return candidate, generated, runtime
 
 
-# Convert a verdict into the standard label set.
+# Parse a verdict and reject spelling or spacing that differs from its canonical form.
 def canonical_verdict(text):
     parsed = parse_verdict(text)
     if parsed is None:
+        # Return no result when no valid value or reachable route was found.
         return None
     valid, step, reason = parsed
     expected = "valid" if valid else f"invalid | step={step} | reason={reason}"
     return parsed if text == expected else None
 
 
-# Check whether the predicted first error matches the reference.
-# Compare a predicted diagnosis with the true first error and error type.
-# Return separate counts for detection and fully correct structured feedback.
+# Measure exact diagnostic-line matches and macro F1 over supported gold error types.
 def structured_verification(gold, lines):
     """A type earns a true positive only for its complete canonical verdict, including the index."""
     support, predicted, matches = Counter(), Counter(), Counter()
     for row, output in zip(gold, lines, strict=True):
+        # Use the gold error reason as the class, or valid when the reference has no error.
         expected = row["reason"] or "valid"
         parsed = canonical_verdict(output)
         kind = "malformed" if parsed is None else ("valid" if parsed[0] else parsed[2])
         support[expected] += 1
         predicted[kind] += 1
+        # Count a true positive only for the complete canonical diagnostic line, including its index.
         if output == row["label"]:
             matches[expected] += 1
     per_type = {}
@@ -114,7 +120,9 @@ def structured_verification(gold, lines):
         per_type[kind] = dict(
             gold=n, predicted=p, tp=tp, fp=p - tp, fn=n - tp, f1=2 * tp / (n + p) if n else None
         )
+    # Exclude absent gold classes from the structured macro-F1 average.
     supported = [s["f1"] for s in per_type.values() if s["gold"]]
+    # Count complete diagnostic-line matches across all supported classes.
     exact = sum(matches.values())
     return dict(
         metric=METRIC,
@@ -129,23 +137,24 @@ def structured_verification(gold, lines):
     )
 
 
-# Score predictions against the grid and reference labels.
-# Use the executor to judge whether generated or repaired routes truly reach the goal.
-# Keep feasibility, success, and shortest-path counts separate.
+# Score diagnoses and routes against reference answers, actual execution and BFS shortest lengths.
 def grade(official, gold, candidate, generated, full, *, executor_feedback=False):
+    # Start timing actual execution and metric aggregation.
     begin = time.perf_counter()
     if [r["id"] for r in gold] != [r["id"] for r in candidate]:
         raise ValueError("Gold ID order mismatch")
+    # Index gold examples by their identifiers so generated routes recover the correct grid.
     records = {r["id"]: r for r in gold}
+    # Serialize candidate diagnoses into the exact text format used by the scoring protocol.
     lines = [policy.format_verdict(a["verification"]) for a in candidate]
+    # Score error diagnosis independently of whether the later repair succeeds.
     verification = structured_verification(gold, lines)
 
-    # Score one proposed route.
+    # Score one route, requiring delivery before feasibility, success or optimality can count.
     def plan(source, text, delivered):
-        # Turn the stored map into a grid object for exact checks.
         grid = Grid.from_dict(source["grid"])
         result = official.check(grid, text)
-        # Use the exact shortest route to judge optimality.
+        # Find the actual BFS-shortest route used to judge optimality.
         best = shortest_path(grid)
         return dict(
             success=bool(delivered and result.valid),
@@ -155,7 +164,7 @@ def grade(official, gold, candidate, generated, full, *, executor_feedback=False
             actual_verdict=result.label(),
         )
 
-    # Combine per-case scores into summary counts.
+    # Sum per-case Boolean outcomes and divide each total by the case count.
     def aggregate(vals):
         n = len(vals)
         counts = {k: sum(x[k] for x in vals) for k in ("success", "feasible", "optimal", "delivered")}
@@ -163,9 +172,9 @@ def grade(official, gold, candidate, generated, full, *, executor_feedback=False
 
     by = defaultdict(list)
     scored = []
+    # Count each gold-label/predicted-label pair for the diagnosis breakdown.
     matrix = Counter()
     for r, a, raw in zip(gold, candidate, lines, strict=True):
-        # Turn the stored map into a grid object for exact checks.
         true = official.check(Grid.from_dict(r["grid"]), r["candidate"])
         assert true.label() == r["label"]
         result = canonical_verdict(raw)
@@ -189,7 +198,9 @@ def grade(official, gold, candidate, generated, full, *, executor_feedback=False
             )
         by[family].append(z)
         scored.append(z)
+    # Restrict candidate-repair and localization metrics to originally invalid candidates.
     invalid = [z for label, items in by.items() if label != "valid" for z in items]
+    # Collect diagnostic and repair statistics grouped by the original failure type.
     by_reason = {}
     for label, items in sorted(by.items()):
         predicted = {p: n for (y, p), n in matrix.items() if y == label}
@@ -203,6 +214,7 @@ def grade(official, gold, candidate, generated, full, *, executor_feedback=False
                 joint=sum(s["joint"] for s in items),
                 repair=aggregate([s["repair"] for s in items]),
             )
+    # Select which generated-route repair variants are included in this evaluation.
     repair_arms = ("self_repair",) if full else ()
     if executor_feedback:
         repair_arms += ("executor_repair",)
@@ -215,6 +227,7 @@ def grade(official, gold, candidate, generated, full, *, executor_feedback=False
             q[arm] = plan(r, repair["repaired_path"], repair["repair_status"] in policy.DELIVERED)
         env_rows.append(q)
     names = ("direct", *repair_arms)
+    # Aggregate the per-environment outcomes for each requested planning pipeline.
     pipeline = {name: aggregate([r[name] for r in env_rows]) for name in names}
     metrics = dict(
         verification=verification,
@@ -232,21 +245,23 @@ def grade(official, gold, candidate, generated, full, *, executor_feedback=False
     return metrics, scored, env_rows, time.perf_counter() - begin
 
 
-# Run one evaluation split and save predictions and scores.
-# Run one frozen split, save its predictions, and compute its metrics.
-# Receipts and hashes let later runs detect changed inputs or outputs.
+# Validate one frozen split, run or reuse verified outputs, and write predictions and a receipt.
 def evaluate(net, work, split, family, model_hash, full=False, *, executor_feedback=False):
     if executor_feedback and not full:
         raise ValueError("Executor feedback requires end-to-end evaluation")
+    # Load the frozen data hashes, training budget and evaluation rules for this run.
     freeze = workflow_io.read(work / "data/protocol.json")
+    # Locate the model-input file containing only permitted blind fields.
     blind_path = work / "data" / (split + ".jsonl")
     source = SOURCES[split]
     if freeze["metric"] != METRIC:
         raise ValueError("Scoring protocol differs from the frozen specification")
-    # Store the file hash in protocol_hash so changes can be detected.
+    # Fingerprint the current experiment protocol for selection and evaluation receipts.
     protocol_hash = workflow_io.digest(work / "data/protocol.json")
+    # Track the model-selection record used to authorize held-out evaluation.
     selection_hash = None
     if split in ERROR_SETS:
+        # Locate the recorded development decision required before held-out scoring.
         selection_path = work / "selection.json"
         selection = workflow_io.read(selection_path)
         if (
@@ -254,17 +269,16 @@ def evaluate(net, work, split, family, model_hash, full=False, *, executor_feedb
             or selection["primary_model"] != family
             or selection["scores"][family]["weights"] != model_hash
         ):
-            # Reject a missing, incomplete, or mismatched model checkpoint.
             raise ValueError("Only the checkpoint selected on development may open the test inputs")
-        # Store the file hash in selection_hash so changes can be detected.
+        # Track the model-selection record used to authorize held-out evaluation.
         selection_hash = workflow_io.digest(selection_path)
-    # Stop if the file no longer matches the frozen version.
     if workflow_io.digest(blind_path) != freeze["inputs"][split] or workflow_io.digest(source) != freeze["source_splits"][split]:
         raise ValueError("Evaluation split changed")
-    official = OfficialOracle(ROOT / "vendor/ppnl/executor-point-sg.py")
-    # The protocol pins the upstream file byte for byte, including comments. Document it here.
+    # Construct the actual grid oracle and its upstream consistency check.
+    official = OfficialOracle(ROOT / "04_evaluation/vendor/ppnl/executor-point-sg.py")
     assert official.sha256 == freeze["official_executor"]
     out = work / "scores" / family / split
+    # Check whether a prior completed evaluation can be reused after validating its receipt.
     if (out / "done.json").exists():
         old = workflow_io.read(out / "done.json")
         if (
@@ -280,24 +294,21 @@ def evaluate(net, work, split, family, model_hash, full=False, *, executor_feedb
         if recorded_control == executor_feedback:
             return workflow_io.read(out / "metrics.json")
     started = time.time()
+    # Read only the frozen blind model-input fields for the prediction stage.
     blind = workflow_io.rows_at(blind_path)
     candidate, generated, runtime = predictions(
         blind, net.predict, full, separate_generation_batch=split != "dev",
         feedback=ExecutorFeedback(official) if executor_feedback else None,
     )
-    # Save each case's prediction and verdict for later error analysis.
     workflow_io.write_json_artifact(out / "candidate_predictions.jsonl", candidate, True)
-    # Save each case's prediction and verdict for later error analysis.
     workflow_io.write_json_artifact(out / "generated_predictions.jsonl", generated, True)
+    # Load reference diagnoses after prediction outputs have been written.
     gold = gold_rows(split)
     metrics, details, env, elapsed = grade(
         official, gold, candidate, generated, full, executor_feedback=executor_feedback
     )
-    # Save each case's prediction and verdict for later error analysis.
     workflow_io.write_json_artifact(out / "candidate_scores.jsonl", details, True)
-    # Save each case's prediction and verdict for later error analysis.
     workflow_io.write_json_artifact(out / "generated_scores.jsonl", env, True)
-    # Save the measured counts used to build the final table.
     workflow_io.write_json_artifact(out / "metrics.json", metrics)
     files = [
         "metrics.json",
@@ -316,7 +327,6 @@ def evaluate(net, work, split, family, model_hash, full=False, *, executor_feedb
             started_unix=started,
             completed_unix=time.time(),
             weights=model_hash,
-            # Store the file hash in inputs so changes can be detected.
             inputs=workflow_io.digest(blind_path),
             full=full,
             executor_feedback=executor_feedback,
@@ -340,25 +350,21 @@ def evaluate(net, work, split, family, model_hash, full=False, *, executor_feedb
         ),
         flush=True,
     )
-    # Return the metrics for this run.
     return metrics
 
 
-# Evaluate each requested split for one checkpoint.
-# Load a checkpoint once, evaluate the requested splits, and release GPU memory afterward.
-# This keeps the same model weights across all splits in a comparison.
+# Load one checkpoint, evaluate the requested splits, and release the model afterward.
 def assess(work, folder, weights, family, splits, *, executor_feedback=False):
-    # Load the saved model for this run.
     net = Network(folder)
-    # Switch the model to inference mode.
+    # Disable training-only behavior such as dropout for this evaluation.
     net.model.eval()
     result = {
         split: evaluate(net, work, split, family, weights, full, executor_feedback=executor_feedback)
         for split, full in splits
     }
-    # Drop this reference so its memory can be reused.
     del net
+    # Collect unreachable Python objects before releasing unused GPU allocations.
     gc.collect()
-    # Free unused GPU memory before the next evaluation.
+    # Release unused allocator blocks after model references are removed.
     torch.cuda.empty_cache()
     return result

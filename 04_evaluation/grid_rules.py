@@ -1,3 +1,5 @@
+# Deterministic grid semantics, actual execution and breadth-first shortest paths.
+
 """Deterministic grid semantics and a safe adapter to the upstream executor."""
 from __future__ import annotations
 
@@ -7,13 +9,17 @@ import hashlib
 import json
 import re
 
+# Map each allowed action word to its deterministic row and column displacement.
 ACTIONS = {"up": (-1, 0), "down": (1, 0), "left": (0, -1), "right": (0, 1)}
+# Define the supported first-error reasons emitted by actual execution.
 REASONS = ("obstacle_collision", "out_of_bounds", "invalid_action_token", "goal_not_reached")
+# Record the upstream source revision used for the executor reference.
 UPSTREAM_REVISION = "5fd0376fc50ae9860bc986085165ebac5675fd44"
 
 
+# Generate container methods and prevent reassignment of grid fields.
 @dataclass(frozen=True)
-# Keep the Grid data and its related operations together.
+# Store the map dimensions, blocked cells, starting cell and target cell.
 class Grid:
     rows: int
     cols: int
@@ -21,33 +27,29 @@ class Grid:
     start: tuple[int, int]
     goal: tuple[int, int]
 
-    # Reject grids with invalid size, positions, or blocked endpoints.
+    # Reject invalid grid dimensions, coordinates or occupied start/goal cells.
     def __post_init__(self):
         if self.rows <= 0 or self.cols <= 0:
-            # Reject a malformed grid before scoring any route on it.
             raise ValueError("Grid dimensions must be positive")
         points = (*self.obstacles, self.start, self.goal)
         if any(not self.inside(p) for p in points):
-            # Reject a malformed grid before scoring any route on it.
             raise ValueError("Coordinates outside grid")
         if self.start == self.goal or self.start in self.obstacles or self.goal in self.obstacles:
-            # Reject a malformed grid before scoring any route on it.
             raise ValueError("Start and goal must be distinct free cells")
 
-    # Check whether a position lies inside the grid.
+    # Return whether both coordinates are within the rectangular map boundary.
     def inside(self, p):
         return 0 <= p[0] < self.rows and 0 <= p[1] < self.cols
 
+    # Expose the following calculation as an attribute.
     @property
-    # Identify an obstacle layout without using its start or goal.
-    # Hash only grid size and obstacles, leaving start and goal out.
-    # This groups cases that share the same obstacle layout.
+    # Fingerprint dimensions and obstacles independently of the start and goal.
     def layout_id(self):
         # Deliberately excludes start/goal: all paths on one obstacle layout stay together.
         value = [self.rows, self.cols, sorted(set(self.obstacles))]
         return hashlib.sha256(json.dumps(value).encode()).hexdigest()[:20]
 
-    # Build the numeric grid used by the original executor.
+    # Encode free cells, walls, start and goal as the upstream numeric grid.
     def world(self):
         result = [[0] * self.cols for _ in range(self.rows)]
         for r, c in self.obstacles:
@@ -57,14 +59,11 @@ class Grid:
         return result
 
     @classmethod
-    # Read a grid from the original executor's format.
-    # Read the upstream numeric map format and find its start, goal, and obstacles.
-    # Reject malformed maps before any route is scored.
+    # Validate a numeric grid and recover its unique start, goal and obstacle coordinates.
     def from_world(cls, world):
         if not world or not world[0] or any(len(row) != len(world[0]) for row in world):
             raise ValueError("Expected a rectangular world")
         if any(v not in (0, 1, 2, 3) for row in world for v in row):
-            # Reject a malformed grid before scoring any route on it.
             raise ValueError("Unknown world cell")
         find = lambda value: [(r, c) for r, row in enumerate(world) for c, v in enumerate(row) if v == value]
         starts, goals = find(2), find(3)
@@ -73,12 +72,12 @@ class Grid:
         return cls(len(world), len(world[0]), tuple(find(1)), starts[0], goals[0])
 
     @classmethod
-    # Build a grid from a stored test case.
+    # Convert a stored grid dictionary into the immutable Grid representation.
     def from_dict(cls, value):
         return cls(value["rows"], value["cols"], tuple(map(tuple, value["obstacles"])),
                    tuple(value["start"]), tuple(value["goal"]))
 
-    # Describe the grid in a form the model can read.
+    # Describe map dimensions, obstacles and the requested route in natural language.
     def description(self):
         return (f"You are in a {self.rows} by {self.cols} world. Coordinates are zero-based "
                 f"(row, column); up decreases row. Avoid obstacles at {list(self.obstacles)}. "
@@ -86,7 +85,7 @@ class Grid:
 
 
 @dataclass
-# Keep the Verdict data and its related operations together.
+# Record actual route validity, feasibility, the first error and the execution trace.
 class Verdict:
     valid: bool
     feasible: bool
@@ -94,71 +93,83 @@ class Verdict:
     reason: str | None
     trace: list
 
-    # Turn the execution result into an error label.
+    # Convert the execution result to the standard diagnostic text.
     def label(self):
         return "valid" if self.valid else f"invalid | step={self.step} | reason={self.reason}"
 
 
-# Run a route under the actual grid rules.
-# Apply each action to the real grid, stopping at the first invalid move.
-# The returned trace and verdict are ground truth for success and repair scoring.
+# Replay actions on the true map and return the first error or successful goal arrival.
 def execute(grid: Grid, plan: str) -> Verdict:
     """One-based failure indices; unfinished plan fails at len(actions)+1 (EOS)."""
+    # Start actual execution at the map's initial cell with an empty trace.
     pos, trace = grid.start, []
+    # Interpret whitespace-separated words as the route's ordered action sequence.
     tokens = plan.split()
     for step, token in enumerate(tokens, 1):
         record = {"step": step, "from": pos, "action": token}
         reason = None
         if token not in ACTIONS:
+            # Keep the current position and record an unsupported action token as the first error.
             target, reason = pos, "invalid_action_token"
         else:
+            # Look up the deterministic row and column change for this direction.
             dr, dc = ACTIONS[token]
+            # Calculate the attempted next coordinate using the true movement rule.
             target = pos[0] + dr, pos[1] + dc
             if not grid.inside(target):
+                # Classify the attempted coordinate as outside the map.
                 reason = "out_of_bounds"
             elif target in grid.obstacles:
+                # Classify the attempted coordinate as a blocked cell.
                 reason = "obstacle_collision"
         record.update(to=target, reason=reason)
-        # Record the attempted destination before deciding whether to advance.
         trace.append(record)
         if reason:
+            # Return the first illegal step, marking both feasibility and goal success false.
             return Verdict(False, False, step, reason, trace)
+        # Advance actual execution after confirming the move is legal.
         pos = target
     if pos != grid.goal:
-        # All moves were legal. EOS marks the missing arrival at action count + 1.
         trace.append({"step": len(tokens) + 1, "from": pos, "action": "<eos>",
                       "to": pos, "reason": "goal_not_reached"})
+        # Mark a legal unfinished route as feasible, with failure at the end-of-sequence position.
         return Verdict(False, True, len(tokens) + 1, "goal_not_reached", trace)
+    # Return a feasible route that ends at the goal with no failure index or reason.
     return Verdict(True, True, None, None, trace)
 
 
-# Find a shortest valid route with breadth-first search.
-# Search free cells from the start until reaching the goal.
-# The route length is the exact reference for the optimality metric.
+# Use breadth-first search to return a shortest legal route, or None if unreachable.
 def shortest_path(grid: Grid) -> list[str] | None:
+    # Initialize BFS with the start cell and an empty path, marking the start as visited.
     queue, seen = deque([(grid.start, [])]), {grid.start}
     while queue:
+        # Expand the oldest queued cell so BFS visits states in nondecreasing path length.
         pos, path = queue.popleft()
         if pos == grid.goal:
+            # Return the shortest action list because BFS reaches cells in increasing path length.
             return path
         for token, (dr, dc) in ACTIONS.items():
             nxt = pos[0] + dr, pos[1] + dc
             if grid.inside(nxt) and nxt not in grid.obstacles and nxt not in seen:
+                # Mark the next cell on discovery to avoid repeated BFS queue entries.
                 seen.add(nxt)
+                # Enqueue the neighboring cell with its path extended by this action.
                 queue.append((nxt, path + [token]))
+    # Return no result when no valid value or reachable route was found.
     return None
 
 
-# Read a verdict string into its standard fields.
+# Parse a verdict string into validity, error step and reason, or None for invalid syntax.
 def parse_verdict(text):
     if text.strip() == "valid":
         return True, None, None
     match = re.fullmatch(r"invalid\s*\|\s*step=([1-9]\d*)\s*\|\s*reason=(\w+)", text.strip())
     if match and match[2] in REASONS:
         return False, int(match[1]), match[2]
+    # Return no parsed verdict when the format or error reason is unsupported.
     return None  # malformed predictions remain incorrect, never silently become invalid.
 
 
-# Turn the result into JSON-friendly values.
+# Convert a dataclass result into a dictionary suitable for JSON serialization.
 def jsonable(value):
     return asdict(value)
