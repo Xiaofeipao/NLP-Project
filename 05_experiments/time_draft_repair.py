@@ -1,5 +1,5 @@
 """Time draft repair on the same 200 maps, holding the draft cache fixed."""
-from .compare_matched_id import ev, io, torch, root, choice, data, blind
+from .compare_matched_id import ev, io, torch, root, choice, data, blind, store, protocol
 from importlib import import_module
 from collections import Counter
 from pathlib import Path
@@ -13,6 +13,19 @@ def main():
     assert io.digest(alt.WALL_PROMPT) == "ec4b2daf97f69886c1ee19637495a602382b1e8f13b3b99389d467f8ce5f23bd"
     prompts = io.templates()
     out = root / "outputs/id_repair_timing"
+    # Validate the prerequisite run and output location before spending GPU time.
+    base = root / "outputs/matched_id/flan_t5_base/generated_predictions.jsonl"
+    receipt_path = base.parent / "done.json"
+    receipt = io.read(receipt_path)
+    assert receipt["family"] == "flan_t5_base"
+    assert receipt["weights"] == choice["scores"]["flan_t5_base"]["weights"]
+    assert receipt["selection"] == io.digest(store / "selection.json")
+    assert receipt["inputs"] == protocol["inputs"]["single_error"]
+    assert receipt["official_executor"] == protocol["official_executor"]
+    assert receipt["files"][base.name] == io.digest(base)
+    original = io.rows_at(base)
+    if out.exists():
+        raise FileExistsError(f"Timing output already exists: {out}")
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     torch.manual_seed(42)
@@ -23,8 +36,6 @@ def main():
     net.model.eval()
     ev.predictions(io.rows_at(data / "dev.jsonl")[:8], net.predict, True, True)
     envs = sorted(blind, key=ev.env_key)
-    base = root / "outputs/matched_id/flan_t5_base/generated_predictions.jsonl"
-    original = io.rows_at(base)
     out.mkdir(parents=True, exist_ok=False)
     grids = [Grid.from_dict(x["grid"]) for x in envs]
     optimal = [len(shortest_path(g)) for g in grids]
